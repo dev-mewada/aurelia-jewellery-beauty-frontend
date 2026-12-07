@@ -1,0 +1,214 @@
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { AnimatePresence } from 'framer-motion';
+import { Badge, IconButton, Menu, MenuItem } from '@mui/material';
+import { Menu as MenuIcon, Heart, ShoppingBag, User, Sparkles } from 'lucide-react';
+import { BRAND_CONFIG } from '../../theme/brand';
+import {
+  setCartDrawerOpen,
+  setMobileMenuOpen,
+  setBeautyFinderOpen,
+} from '../../redux/slices/uiSlice';
+import { logoutUser } from '../../redux/slices/authSlice';
+import { resetCart } from '../../redux/slices/cartSlice';
+import { resetWishlist } from '../../redux/slices/wishlistSlice';
+import AnnouncementBar from './AnnouncementBar';
+import SearchBar from './SearchBar';
+import MegaMenu from './MegaMenu';
+
+export default function Navbar() {
+  const dispatch = useDispatch();
+  const [megaDept, setMegaDept] = useState(null);
+  const [accountAnchor, setAccountAnchor] = useState(null);
+
+  const user = useSelector((s) => s.auth.user);
+  const cartCount = useSelector((s) => s.cart.summary.itemCount);
+  const wishlistCount = useSelector((s) => s.wishlist.count);
+
+  const navLinkStyle = ({ isActive }) => ({
+    fontSize: '0.82rem',
+    letterSpacing: '0.12em',
+    textTransform: 'uppercase',
+    fontWeight: isActive ? 600 : 500,
+    color: isActive ? '#49372F' : '#202020',
+    borderBottom: isActive ? '1.5px solid #C6A46A' : '1.5px solid transparent',
+    paddingBlock: 4,
+    whiteSpace: 'nowrap',
+  });
+
+  const handleLogout = async () => {
+    setAccountAnchor(null);
+    await dispatch(logoutUser());
+    dispatch(resetCart());
+    dispatch(resetWishlist());
+  };
+
+  return (
+    <header style={{ position: 'sticky', top: 0, zIndex: 1000, background: '#FFFFFF', borderBottom: '1px solid #E5DCCD' }}>
+      <AnnouncementBar />
+      <div
+        className="container-luxury"
+        onMouseLeave={() => setMegaDept(null)}
+        style={{ position: 'relative' }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+            minHeight: 74,
+          }}
+        >
+          {/* Left: Mobile trigger + Brand */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <IconButton
+              aria-label="Open menu"
+              onClick={() => dispatch(setMobileMenuOpen(true))}
+              sx={{ display: { xs: 'inline-flex', lg: 'none' }, color: '#202020' }}
+            >
+              <MenuIcon size={22} />
+            </IconButton>
+            <Link
+              to="/"
+              className="font-display"
+              style={{
+                fontSize: 'clamp(1.25rem, 2.2vw, 1.75rem)',
+                fontWeight: 600,
+                letterSpacing: '0.2em',
+                color: '#202020',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {BRAND_CONFIG.name}
+            </Link>
+          </div>
+
+          {/* Center: Desktop Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="desktop-nav-links"
+            style={{ display: 'flex', alignItems: 'center', gap: '1.35rem' }}
+          >
+            <NavLink to="/shop" style={navLinkStyle}>Shop All</NavLink>
+            <NavLink to="/jewellery" style={navLinkStyle} onMouseEnter={() => setMegaDept('jewellery')}>
+              Jewellery
+            </NavLink>
+            <NavLink to="/beauty" style={navLinkStyle} onMouseEnter={() => setMegaDept('beauty')}>
+              Beauty
+            </NavLink>
+            <NavLink to="/accessories" style={navLinkStyle} onMouseEnter={() => setMegaDept('accessories')}>
+              Accessories
+            </NavLink>
+            <NavLink to="/men-jewellery" style={navLinkStyle}>Men</NavLink>
+            <NavLink to="/women-jewellery" style={navLinkStyle}>Women</NavLink>
+            <NavLink to="/skincare" style={navLinkStyle}>Skincare</NavLink>
+          </nav>
+
+          {/* Right: Search + AI + Account + Wishlist + Bag */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <div className="desktop-search-box" style={{ display: 'none' }}>
+              <SearchBar />
+            </div>
+
+            <IconButton
+              aria-label="AI Beauty Finder"
+              title="AI Beauty Finder"
+              onClick={() => dispatch(setBeautyFinderOpen(true))}
+              sx={{ color: '#49372F', display: { xs: 'none', sm: 'inline-flex' } }}
+            >
+              <Sparkles size={19} />
+            </IconButton>
+
+            <IconButton
+              aria-label="Wishlist"
+              component={Link}
+              to="/wishlist"
+              sx={{ color: '#202020' }}
+            >
+              <Badge badgeContent={wishlistCount} color="secondary" overlap="circular">
+                <Heart size={19} />
+              </Badge>
+            </IconButton>
+
+            <IconButton
+              aria-label="Account"
+              onClick={(e) => setAccountAnchor(e.currentTarget)}
+              sx={{ color: '#202020' }}
+            >
+              <User size={19} />
+            </IconButton>
+
+            <Menu
+              anchorEl={accountAnchor}
+              open={Boolean(accountAnchor)}
+              onClose={() => setAccountAnchor(null)}
+            >
+              {user ? [
+                <MenuItem key="name" disabled sx={{ fontWeight: 600, opacity: '1 !important' }}>
+                  {user.full_name}
+                </MenuItem>,
+                <MenuItem key="acc" component={Link} to="/account" onClick={() => setAccountAnchor(null)}>
+                  My Account
+                </MenuItem>,
+                <MenuItem key="orders" component={Link} to="/my-orders" onClick={() => setAccountAnchor(null)}>
+                  My Orders
+                </MenuItem>,
+                <MenuItem key="addr" component={Link} to="/account/addresses" onClick={() => setAccountAnchor(null)}>
+                  Addresses
+                </MenuItem>,
+                ...(user.role === 'admin'
+                  ? [
+                      <MenuItem key="admin" component={Link} to="/admin" onClick={() => setAccountAnchor(null)} sx={{ color: '#49372F', fontWeight: 600 }}>
+                        Admin Dashboard
+                      </MenuItem>,
+                    ]
+                  : []),
+                <MenuItem key="logout" onClick={handleLogout}>
+                  Sign Out
+                </MenuItem>,
+              ] : [
+                <MenuItem key="login" component={Link} to="/login" onClick={() => setAccountAnchor(null)}>
+                  Sign In
+                </MenuItem>,
+                <MenuItem key="reg" component={Link} to="/register" onClick={() => setAccountAnchor(null)}>
+                  Create Account
+                </MenuItem>,
+              ]}
+            </Menu>
+
+            <IconButton
+              aria-label="Open shopping bag"
+              onClick={() => dispatch(setCartDrawerOpen(true))}
+              sx={{ color: '#202020' }}
+            >
+              <Badge badgeContent={cartCount} color="secondary" overlap="circular">
+                <ShoppingBag size={19} />
+              </Badge>
+            </IconButton>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {megaDept && (
+            <MegaMenu
+              activeDepartment={megaDept}
+              onClose={() => setMegaDept(null)}
+              onOpenBeautyFinder={() => dispatch(setBeautyFinderOpen(true))}
+            />
+          )}
+        </AnimatePresence>
+      </div>
+
+      <style>{`
+        @media (max-width: 1199px) {
+          .desktop-nav-links { display: none !important; }
+        }
+        @media (min-width: 900px) {
+          .desktop-search-box { display: block !important; width: 270px; }
+        }
+      `}</style>
+    </header>
+  );
+}
