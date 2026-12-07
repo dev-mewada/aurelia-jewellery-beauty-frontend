@@ -242,7 +242,7 @@ export default function AdminProductFormPage() {
               </button>
             </div>
             {variants.map((v, idx) => (
-              <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr auto', gap: 8, marginTop: 8 }}>
+              <div key={idx} className="form-grid-variant">
                 <input required placeholder="Variant SKU" value={v.sku} onChange={(e) => { const n = [...variants]; n[idx].sku = e.target.value; setVariants(n); }} style={{ padding: '0.45rem', border: '1px solid #E5DCCD' }} />
                 <input required placeholder="Label (e.g. Rose Gold / 50ml)" value={v.variantName} onChange={(e) => { const n = [...variants]; n[idx].variantName = e.target.value; setVariants(n); }} style={{ padding: '0.45rem', border: '1px solid #E5DCCD' }} />
                 <input type="number" placeholder="Price override" value={v.price} onChange={(e) => { const n = [...variants]; n[idx].price = e.target.value; setVariants(n); }} style={{ padding: '0.45rem', border: '1px solid #E5DCCD' }} />
@@ -259,7 +259,7 @@ export default function AdminProductFormPage() {
             <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}><input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /> Active</label>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="form-grid-2">
             <input placeholder="SEO Title" value={form.seoTitle} onChange={(e) => setForm({ ...form, seoTitle: e.target.value })} style={{ padding: '0.6rem', border: '1px solid #E5DCCD' }} />
             <input placeholder="SEO Description" value={form.seoDescription} onChange={(e) => setForm({ ...form, seoDescription: e.target.value })} style={{ padding: '0.6rem', border: '1px solid #E5DCCD' }} />
           </div>

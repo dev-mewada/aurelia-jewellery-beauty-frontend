@@ -64,21 +64,21 @@ export default function Navbar() {
           }}
         >
           {/* Left: Mobile trigger + Brand */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
             <IconButton
               aria-label="Open menu"
               onClick={() => dispatch(setMobileMenuOpen(true))}
-              sx={{ display: { xs: 'inline-flex', lg: 'none' }, color: '#202020' }}
+              sx={{ display: { xs: 'inline-flex', lg: 'none' }, color: '#202020', p: { xs: '6px', sm: '8px' } }}
             >
-              <MenuIcon size={22} />
+              <MenuIcon size={21} />
             </IconButton>
             <Link
               to="/"
-              className="font-display"
+              className="font-display navbar-brand-logo"
               style={{
-                fontSize: 'clamp(1.25rem, 2.2vw, 1.75rem)',
+                fontSize: 'clamp(1.12rem, 2.2vw, 1.75rem)',
                 fontWeight: 600,
-                letterSpacing: '0.2em',
+                letterSpacing: '0.18em',
                 color: '#202020',
                 whiteSpace: 'nowrap',
               }}
@@ -109,7 +109,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Search + AI + Account + Wishlist + Bag */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div className="navbar-actions" style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
             <div className="desktop-search-box" style={{ display: 'none' }}>
               <SearchBar />
             </div>

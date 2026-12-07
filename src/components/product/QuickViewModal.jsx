@@ -68,7 +68,7 @@ export default function QuickViewModal() {
             {loading ? 'Loading product preview...' : 'Preview unavailable.'}
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '2rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 'clamp(1.25rem, 3vw, 2rem)', alignItems: 'center' }}>
             <img
               src={getProductImage(product)}
               alt={product.name}

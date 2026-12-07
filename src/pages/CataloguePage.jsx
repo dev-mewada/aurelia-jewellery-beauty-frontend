@@ -165,7 +165,7 @@ export default function CataloguePage({
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <span style={{ fontSize: '0.84rem', color: '#49372F' }}>
               {pagination.total} {pagination.total === 1 ? 'piece' : 'pieces'}
             </span>
@@ -216,13 +216,7 @@ export default function CataloguePage({
               />
             ) : (
               <>
-                <StaggerGrid
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(235px, 1fr))',
-                    gap: '1.5rem',
-                  }}
-                >
+                <StaggerGrid className="product-grid-responsive">
                   {products.map((product) => (
                     <StaggerItem key={product.id}>
                       <ProductCard product={product} />

@@ -84,8 +84,8 @@ export default function HomePage() {
           style={{
             paddingBlock: 'clamp(4rem, 9vw, 7.5rem)',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-            gap: '3rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+            gap: 'clamp(2rem, 5vw, 3rem)',
             alignItems: 'center',
             position: 'relative',
             zIndex: 1,
@@ -216,13 +216,7 @@ export default function HomePage() {
             </div>
           </ScrollReveal>
 
-          <StaggerGrid
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '1.25rem',
-            }}
-          >
+          <StaggerGrid className="category-grid-responsive">
             {CURATED_DEPARTMENTS.map((dept) => (
               <StaggerItem key={dept.to}>
                 <Link
@@ -272,7 +266,7 @@ export default function HomePage() {
           {loading ? (
             <ProductGridSkeleton count={4} />
           ) : jewellery.length > 0 ? (
-            <StaggerGrid style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
+            <StaggerGrid className="product-grid-responsive">
               {jewellery.map((p) => (
                 <StaggerItem key={p.id}>
                   <ProductCard product={p} />
@@ -319,7 +313,7 @@ export default function HomePage() {
                   </div>
                   <Link to="/accessories" className="link-luxury" style={{ textDecoration: 'underline' }}>Shop Accessories</Link>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
+                <div className="product-grid-responsive">
                   {accessories.map((p) => <ProductCard key={p.id} product={p} />)}
                 </div>
               </ScrollReveal>
@@ -334,7 +328,7 @@ export default function HomePage() {
                   </div>
                   <Link to="/beauty" className="link-luxury" style={{ textDecoration: 'underline' }}>Shop Beauty</Link>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
+                <div className="product-grid-responsive">
                   {beauty.map((p) => <ProductCard key={p.id} product={p} />)}
                 </div>
               </ScrollReveal>
@@ -349,7 +343,7 @@ export default function HomePage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
               gap: '1.5rem',
             }}
           >

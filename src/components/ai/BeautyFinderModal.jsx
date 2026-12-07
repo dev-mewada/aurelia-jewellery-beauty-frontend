@@ -53,7 +53,7 @@ export default function BeautyFinderModal() {
           Discover Formulations for Your Ritual
         </h2>
 
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
           <div>
             <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: 4 }}>Skin Type</label>
             <select
@@ -135,7 +135,7 @@ export default function BeautyFinderModal() {
             </p>
             <p style={{ fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1rem' }}>{result.summary}</p>
             {result.recommendations?.length > 0 ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
                 {result.recommendations.map((p) => (
                   <Link
                     key={p.id}

@@ -42,22 +42,14 @@ export default function CartPage() {
               {items.map((item) => (
                 <div
                   key={item.item_id}
-                  style={{
-                    background: '#FFFFFF',
-                    border: '1px solid #E5DCCD',
-                    padding: '1.25rem',
-                    display: 'grid',
-                    gridTemplateColumns: '96px 1fr auto',
-                    gap: '1.25rem',
-                    alignItems: 'center',
-                  }}
+                  className="cart-item-card"
                 >
                   <img
                     src={item.image_url || createEditorialSvgPlaceholder(item.name)}
                     alt={item.name}
                     style={{ width: 96, height: 116, objectFit: 'cover', background: '#F5EFE6' }}
                   />
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <Link to={`/product/${item.slug}`} className="font-display" style={{ fontSize: '1.35rem', fontWeight: 600 }}>
                       {item.name}
                     </Link>
@@ -73,7 +65,7 @@ export default function CartPage() {
                       </button>
                     </div>
                   </div>
-                  <div style={{ textAlign: 'right' }}>
+                  <div className="cart-item-card__meta">
                     <div style={{ fontWeight: 600, fontSize: '1rem' }}>{formatCurrency(item.line_total)}</div>
                     <button
                       type="button"

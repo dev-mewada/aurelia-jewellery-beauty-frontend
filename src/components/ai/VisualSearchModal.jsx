@@ -117,7 +117,7 @@ export default function VisualSearchModal() {
                 {result.message}
               </p>
             ) : result.matches?.length > 0 ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 190px), 1fr))', gap: '1rem' }}>
                 {result.matches.map(({ product, explanation }) => (
                   <Link
                     key={product.id}
