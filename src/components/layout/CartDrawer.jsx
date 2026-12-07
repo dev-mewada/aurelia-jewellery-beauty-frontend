@@ -14,6 +14,7 @@ export default function CartDrawer() {
   const { items, summary } = useSelector((s) => s.cart);
 
   const close = () => dispatch(setCartDrawerOpen(false));
+  const hasFooter = Boolean(user && items.length > 0);
 
   const handleQty = async (itemId, nextQty) => {
     try {
@@ -24,15 +25,45 @@ export default function CartDrawer() {
   };
 
   return (
-    <Drawer anchor="right" open={open} onClose={close} PaperProps={{ sx: { width: 'min(420px, 92vw)', bgcolor: '#FFFFFF' } }}>
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+    <Drawer
+      anchor="right"
+      open={open}
+      onClose={close}
+      PaperProps={{
+        'data-testid': 'cart-drawer-paper',
+        sx: {
+          width: 'min(420px, 92vw)',
+          maxWidth: '100vw',
+          height: '100dvh',
+          maxHeight: '100dvh',
+          bgcolor: '#FFFFFF',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+        },
+      }}
+    >
+      <div
+        data-testid="cart-drawer-container"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+          minHeight: 0,
+          overflow: 'hidden',
+        }}
+      >
+        {/* Fixed Header */}
         <div
+          data-testid="cart-drawer-header"
           style={{
-            padding: '1.25rem 1.5rem',
+            flexShrink: 0,
+            padding: '1.15rem 1.35rem',
             borderBottom: '1px solid #E5DCCD',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            background: '#FFFFFF',
           }}
         >
           <div>
@@ -46,7 +77,18 @@ export default function CartDrawer() {
           </IconButton>
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: '1.25rem 1.5rem' }}>
+        {/* Independently Scrollable Item List */}
+        <div
+          data-testid="cart-drawer-scroll"
+          className={hasFooter ? 'cart-drawer-scroll cart-drawer-scroll--with-footer' : 'cart-drawer-scroll'}
+          style={{
+            flex: 1,
+            minHeight: 0,
+            overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch',
+            padding: '1.2rem 1.35rem',
+          }}
+        >
           {!user ? (
             <div style={{ textAlign: 'center', paddingBlock: '3rem' }}>
               <ShoppingBag size={32} color="#C6A46A" style={{ marginBottom: 12 }} />
@@ -68,14 +110,14 @@ export default function CartDrawer() {
               </Link>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
               {items.map((item) => (
                 <div
                   key={item.item_id}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '76px 1fr',
-                    gap: '0.9rem',
+                    gridTemplateColumns: '72px 1fr',
+                    gap: '0.85rem',
                     paddingBottom: '1rem',
                     borderBottom: '1px solid #F5EFE6',
                   }}
@@ -83,9 +125,9 @@ export default function CartDrawer() {
                   <img
                     src={item.image_url || createEditorialSvgPlaceholder(item.name)}
                     alt={item.name}
-                    style={{ width: 76, height: 92, objectFit: 'cover', background: '#F5EFE6' }}
+                    style={{ width: 72, height: 88, objectFit: 'cover', background: '#F5EFE6' }}
                   />
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <Link
                       to={`/product/${item.slug}`}
                       onClick={close}
@@ -137,8 +179,20 @@ export default function CartDrawer() {
           )}
         </div>
 
-        {user && items.length > 0 && (
-          <div style={{ padding: '1.25rem 1.5rem', borderTop: '1px solid #E5DCCD', background: '#F5EFE6' }}>
+        {/* Dedicated Sticky Bottom Footer */}
+        {hasFooter && (
+          <div
+            data-testid="cart-drawer-footer"
+            style={{
+              flexShrink: 0,
+              position: 'relative',
+              zIndex: 2,
+              padding: '1.15rem 1.35rem calc(1.15rem + env(safe-area-inset-bottom, 0px))',
+              borderTop: '1px solid #E5DCCD',
+              background: '#F5EFE6',
+              boxShadow: '0 -8px 24px rgba(32, 32, 32, 0.06)',
+            }}
+          >
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: '0.9rem' }}>
               <span>Subtotal</span>
               <strong>{formatCurrency(summary.subtotal)}</strong>
@@ -148,17 +202,24 @@ export default function CartDrawer() {
               <span>{summary.shippingAmount === 0 ? 'Complimentary' : formatCurrency(summary.shippingAmount)}</span>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Link to="/cart" onClick={close} className="btn-luxury btn-luxury-outline" style={{ padding: '0.75rem 0.9rem' }}>
+              <Link
+                to="/cart"
+                onClick={close}
+                className="btn-luxury btn-luxury-outline"
+                data-testid="cart-drawer-view-bag"
+                style={{ padding: '0.78rem 0.9rem', textAlign: 'center' }}
+              >
                 View Bag
               </Link>
               <button
                 type="button"
                 className="btn-luxury"
+                data-testid="cart-drawer-checkout"
                 onClick={() => {
                   close();
                   navigate('/checkout');
                 }}
-                style={{ padding: '0.75rem 0.9rem' }}
+                style={{ padding: '0.78rem 0.9rem' }}
               >
                 Checkout
               </button>

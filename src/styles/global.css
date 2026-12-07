@@ -276,6 +276,66 @@ button {
   order: 1;
 }
 
+.voice-dock-root {
+  position: fixed;
+  right: 1.5rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1260;
+  transition: right 0.28s var(--ease-luxury), bottom 0.28s var(--ease-luxury);
+}
+
+.concierge-dock-root {
+  position: fixed;
+  right: 5.75rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1255;
+  transition: right 0.28s var(--ease-luxury), bottom 0.28s var(--ease-luxury);
+}
+
+@media (min-width: 680px) {
+  .voice-dock-root--drawer-open {
+    right: calc(min(420px, 92vw) + 1.15rem);
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .concierge-dock-root--drawer-open {
+    right: calc(min(420px, 92vw) + 5.25rem);
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 679px) {
+  .voice-dock-root {
+    right: 0.9rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+  }
+  .concierge-dock-root {
+    right: 4.8rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+  }
+  .voice-dock-root--drawer-open.voice-dock-root--has-footer {
+    right: 0.9rem;
+    bottom: calc(11.6rem + env(safe-area-inset-bottom, 0px));
+  }
+  .concierge-dock-root--drawer-open.concierge-dock-root--has-footer {
+    right: 4.4rem;
+    bottom: calc(11.6rem + env(safe-area-inset-bottom, 0px));
+  }
+  .concierge-dock-root--drawer-open .concierge-fab {
+    padding: 0.58rem 0.82rem !important;
+    font-size: 0.7rem !important;
+  }
+  .cart-drawer-scroll--with-footer {
+    padding-bottom: 4.75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-dock-root,
+  .concierge-dock-root {
+    transition: none !important;
+  }
+}
+
 @media (min-width: 640px) {
   .product-gallery-grid--multi {
     grid-template-columns: 84px 1fr;
