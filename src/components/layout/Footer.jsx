@@ -50,10 +50,10 @@ export default function Footer() {
             <p className="eyebrow" style={{ color: '#C6A46A', marginBottom: 14 }}>Departments</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.88rem' }}>
               <li><Link to="/jewellery">Fine Jewellery</Link></li>
-              <li><Link to="/men-jewellery">Men&apos;s Jewellery</Link></li>
-              <li><Link to="/women-jewellery">Women&apos;s Jewellery</Link></li>
-              <li><Link to="/beauty">Beauty &amp; Skincare</Link></li>
+              <li><Link to="/rings">Rings &amp; Necklaces</Link></li>
+              <li><Link to="/earrings">Earrings &amp; Bracelets</Link></li>
               <li><Link to="/accessories">Accessories</Link></li>
+              <li><Link to="/beauty">Beauty &amp; Skincare</Link></li>
             </ul>
           </div>
 

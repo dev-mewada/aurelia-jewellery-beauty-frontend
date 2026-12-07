@@ -11,6 +11,12 @@ import { ProductGridSkeleton, EmptyState, ErrorState } from '../components/commo
 import { StaggerGrid, StaggerItem } from '../components/common/MotionPrimitives';
 import ProductCard from '../components/product/ProductCard';
 import FilterSidebar from '../components/product/FilterSidebar';
+import {
+  sortCategoriesByPriority,
+  sortProductsByDepartmentPriority,
+} from '../utils/categoryPriority';
+
+const PAGE_SIZE = 12;
 
 export default function CataloguePage({
   title = 'Atelier Catalogue',
@@ -55,25 +61,65 @@ export default function CataloguePage({
   useEffect(() => {
     catalogApi
       .getCategories()
-      .then((list) => setCategories(list || []))
+      .then((list) => setCategories(sortCategoriesByPriority(list || [])))
       .catch(() => {});
   }, []);
 
-  const loadProducts = useCallback(() => {
+  const shouldApplyJewelleryPriority = !effectiveDepartment && !effectiveCategory;
+
+  const loadProducts = useCallback(async () => {
     setLoading(true);
     setError('');
     const cleanParams = Object.fromEntries(
       Object.entries(filters).filter(([, v]) => v !== '' && v !== null && v !== undefined)
     );
-    catalogApi
-      .getProducts(cleanParams)
-      .then((res) => {
+
+    try {
+      if (!shouldApplyJewelleryPriority) {
+        const res = await catalogApi.getProducts(cleanParams);
         setProducts(res.products || []);
         setPagination(res.pagination || { page: 1, totalPages: 1, total: 0 });
-      })
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, [filters]);
+        return;
+      }
+
+      // On default All Products / un-scoped collections, enforce Jewellery -> Accessories -> Beauty
+      // priority across the full filtered set while preserving existing sort inside each tier.
+      const batchLimit = 60;
+      const firstPage = await catalogApi.getProducts({
+        ...cleanParams,
+        page: 1,
+        limit: batchLimit,
+      });
+      let allItems = [...(firstPage.products || [])];
+      const apiTotalPages = Number(firstPage.pagination?.totalPages || 1);
+
+      if (apiTotalPages > 1) {
+        const extraPromises = [];
+        for (let p = 2; p <= apiTotalPages; p += 1) {
+          extraPromises.push(
+            catalogApi.getProducts({ ...cleanParams, page: p, limit: batchLimit })
+          );
+        }
+        const extraPages = await Promise.all(extraPromises);
+        extraPages.forEach((pg) => {
+          allItems = allItems.concat(pg.products || []);
+        });
+      }
+
+      const prioritized = sortProductsByDepartmentPriority(allItems, filters.sort);
+      const total = prioritized.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      const safePage = Math.min(Math.max(1, Number(filters.page || 1)), totalPages);
+      const start = (safePage - 1) * PAGE_SIZE;
+
+      setProducts(prioritized.slice(start, start + PAGE_SIZE));
+      setPagination({ page: safePage, totalPages, total, limit: PAGE_SIZE });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [filters, shouldApplyJewelleryPriority]);
 
   useEffect(() => {
     loadProducts();

@@ -11,43 +11,43 @@ import { ProductGridSkeleton, EmptyState } from '../components/common/StateViews
 import ProductCard from '../components/product/ProductCard';
 import SmartRecommendations from '../components/ai/SmartRecommendations';
 import { BRAND_CONFIG } from '../theme/brand';
+import { sortProductsByDepartmentPriority } from '../utils/categoryPriority';
 
 const CURATED_DEPARTMENTS = [
-  { title: "Women's Jewellery", subtitle: 'Earrings, Necklaces & Heirlooms', to: '/women-jewellery', tone: '#F5EFE6' },
-  { title: "Men's Jewellery", subtitle: 'Signet Rings, Chains & Cuffs', to: '/men-jewellery', tone: '#EBE2D3' },
-  { title: 'Botanical Skincare', subtitle: 'Serums, Moisturizers & SPF', to: '/skincare', tone: '#F5EFE6' },
-  { title: 'Girls & Kids', subtitle: 'Delicate Keepsakes & Studs', to: '/girls-jewellery', tone: '#D9B8B0' },
-  { title: 'Luxury Accessories', subtitle: 'Bags, Eyewear & Silk', to: '/accessories', tone: '#EBE2D3' },
-  { title: 'Luminous Makeup', subtitle: 'Complexion & Lip Treatments', to: '/makeup', tone: '#F5EFE6' },
+  { title: 'Rings', subtitle: 'Sculpted Domes & Signets', to: '/rings', tone: '#F5EFE6' },
+  { title: 'Necklaces', subtitle: 'Herringbone & Layered Collars', to: '/necklaces', tone: '#EBE2D3' },
+  { title: 'Earrings', subtitle: 'Vermeil Hoops & Pearl Drops', to: '/earrings', tone: '#F5EFE6' },
+  { title: 'Bracelets', subtitle: 'Tennis Links & Chains', to: '/bracelets', tone: '#EBE2D3' },
+  { title: 'Pendants', subtitle: 'Medallions & Keepsake Lockets', to: '/pendants', tone: '#F5EFE6' },
+  { title: "Women's & Men's Jewellery", subtitle: 'Fine & Demi-Fine Collections', to: '/jewellery', tone: '#EBE2D3' },
+  { title: 'Luxury Accessories', subtitle: 'Bags, Eyewear & Silk', to: '/accessories', tone: '#F5EFE6' },
+  { title: 'Botanical Beauty', subtitle: 'Serums, Skincare & Makeup', to: '/beauty', tone: '#D9B8B0' },
 ];
 
 export default function HomePage() {
   const dispatch = useDispatch();
   const reduced = useReducedMotion();
   const [loading, setLoading] = useState(true);
-  const [featured, setFeatured] = useState([]);
   const [bestSellers, setBestSellers] = useState([]);
-  const [newArrivals, setNewArrivals] = useState([]);
   const [jewellery, setJewellery] = useState([]);
+  const [accessories, setAccessories] = useState([]);
   const [beauty, setBeauty] = useState([]);
   const [banners, setBanners] = useState([]);
 
   useEffect(() => {
     let active = true;
     Promise.all([
-      catalogApi.getProducts({ featured: 'true', limit: 4 }).catch(() => ({ products: [] })),
-      catalogApi.getProducts({ bestSeller: 'true', limit: 6 }).catch(() => ({ products: [] })),
-      catalogApi.getProducts({ newArrival: 'true', limit: 6 }).catch(() => ({ products: [] })),
-      catalogApi.getProducts({ department: 'jewellery', limit: 4 }).catch(() => ({ products: [] })),
+      catalogApi.getProducts({ department: 'jewellery', limit: 8 }).catch(() => ({ products: [] })),
+      catalogApi.getProducts({ bestSeller: 'true', limit: 12 }).catch(() => ({ products: [] })),
+      catalogApi.getProducts({ department: 'accessories', limit: 4 }).catch(() => ({ products: [] })),
       catalogApi.getProducts({ department: 'beauty', limit: 4 }).catch(() => ({ products: [] })),
       catalogApi.getBanners('hero').catch(() => []),
     ])
-      .then(([feat, best, fresh, jew, beau, heroBanners]) => {
+      .then(([jew, best, acc, beau, heroBanners]) => {
         if (!active) return;
-        setFeatured(feat.products || []);
-        setBestSellers(best.products || []);
-        setNewArrivals(fresh.products || []);
         setJewellery(jew.products || []);
+        setBestSellers(sortProductsByDepartmentPriority(best.products || []));
+        setAccessories(acc.products || []);
         setBeauty(beau.products || []);
         setBanners(heroBanners || []);
       })
@@ -120,14 +120,21 @@ export default function HomePage() {
                 'Architectural gold-vermeil jewellery, tailored accessories, and barrier-first skincare curated with real-time AI discovery.'}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
-              <Link to={activeHero?.cta_link || '/shop'} className="btn-luxury btn-luxury-gold">
-                {activeHero?.cta_label || 'Explore Collection'} <ArrowRight size={16} />
+              <Link to={activeHero?.cta_link || '/jewellery'} className="btn-luxury btn-luxury-gold">
+                {activeHero?.cta_label || 'Explore Jewellery'} <ArrowRight size={16} />
+              </Link>
+              <Link
+                to="/shop"
+                className="btn-luxury btn-luxury-outline"
+                style={{ color: '#F5EFE6', borderColor: '#C6A46A' }}
+              >
+                Shop All
               </Link>
               <button
                 type="button"
                 className="btn-luxury btn-luxury-outline"
                 onClick={() => dispatch(setBeautyFinderOpen(true))}
-                style={{ color: '#F5EFE6', borderColor: '#C6A46A' }}
+                style={{ color: '#F5EFE6', borderColor: 'rgba(245,239,230,0.4)' }}
               >
                 <Sparkles size={15} /> AI Beauty Finder
               </button>
@@ -244,24 +251,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Live Catalogue Sections */}
+      {/* Primary Product Section: Discover Jewellery */}
       <section style={{ paddingBottom: 'var(--section-py)' }}>
         <div className="container-luxury">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.75rem', flexWrap: 'wrap', gap: 12 }}>
             <div>
-              <p className="eyebrow">Runway Highlights</p>
-              <h2 className="section-heading">Featured &amp; New Arrivals</h2>
+              <p className="eyebrow">Signature Fine &amp; Demi-Fine</p>
+              <h2 className="section-heading">Discover Jewellery</h2>
             </div>
-            <Link to="/new-arrivals" className="btn-luxury btn-luxury-outline" style={{ padding: '0.6rem 1.2rem' }}>
-              See New Arrivals
+            <Link to="/jewellery" className="btn-luxury btn-luxury-outline" style={{ padding: '0.6rem 1.2rem' }}>
+              Explore Jewellery
             </Link>
           </div>
 
           {loading ? (
             <ProductGridSkeleton count={4} />
-          ) : (featured.length > 0 || newArrivals.length > 0) ? (
-            <div className="horizontal-scroll-row">
-              {(featured.length ? featured : newArrivals).map((p) => (
+          ) : jewellery.length > 0 ? (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
+              {jewellery.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
@@ -277,8 +284,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Best Sellers + Jewellery / Beauty Split */}
-      {(bestSellers.length > 0 || jewellery.length > 0 || beauty.length > 0) && (
+      {/* Best Sellers (Jewellery-first) + Accessories + Beauty Split */}
+      {(bestSellers.length > 0 || accessories.length > 0 || beauty.length > 0) && (
         <section style={{ background: '#FFFFFF', paddingBlock: 'var(--section-py)', borderTop: '1px solid #E5DCCD', borderBottom: '1px solid #E5DCCD' }}>
           <div className="container-luxury" style={{ display: 'grid', gap: '3.5rem' }}>
             {bestSellers.length > 0 && (
@@ -291,22 +298,22 @@ export default function HomePage() {
                   <Link to="/best-sellers" style={{ textDecoration: 'underline' }}>Explore Best Sellers</Link>
                 </div>
                 <div className="horizontal-scroll-row">
-                  {bestSellers.map((p) => <ProductCard key={p.id} product={p} />)}
+                  {bestSellers.slice(0, 6).map((p) => <ProductCard key={p.id} product={p} />)}
                 </div>
               </div>
             )}
 
-            {jewellery.length > 0 && (
+            {accessories.length > 0 && (
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.5rem' }}>
                   <div>
-                    <p className="eyebrow">Fine &amp; Demi-Fine</p>
-                    <h2 className="section-heading">The Jewellery House</h2>
+                    <p className="eyebrow">Leather, Eyewear &amp; Silk</p>
+                    <h2 className="section-heading">Refined Accessories</h2>
                   </div>
-                  <Link to="/jewellery" style={{ textDecoration: 'underline' }}>Shop Jewellery</Link>
+                  <Link to="/accessories" style={{ textDecoration: 'underline' }}>Shop Accessories</Link>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
-                  {jewellery.map((p) => <ProductCard key={p.id} product={p} />)}
+                  {accessories.map((p) => <ProductCard key={p.id} product={p} />)}
                 </div>
               </div>
             )}

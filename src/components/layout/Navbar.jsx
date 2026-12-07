@@ -89,9 +89,9 @@ export default function Navbar() {
           <nav
             aria-label="Primary Navigation"
             className="desktop-nav-links"
-            style={{ display: 'flex', alignItems: 'center', gap: '1.35rem' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}
           >
-            <NavLink to="/shop" style={navLinkStyle}>Shop All</NavLink>
+            <NavLink to="/" end style={navLinkStyle}>Home</NavLink>
             <NavLink to="/jewellery" style={navLinkStyle} onMouseEnter={() => setMegaDept('jewellery')}>
               Jewellery
             </NavLink>
@@ -101,9 +101,9 @@ export default function Navbar() {
             <NavLink to="/accessories" style={navLinkStyle} onMouseEnter={() => setMegaDept('accessories')}>
               Accessories
             </NavLink>
-            <NavLink to="/men-jewellery" style={navLinkStyle}>Men</NavLink>
+            <NavLink to="/shop" style={navLinkStyle}>Shop All</NavLink>
             <NavLink to="/women-jewellery" style={navLinkStyle}>Women</NavLink>
-            <NavLink to="/skincare" style={navLinkStyle}>Skincare</NavLink>
+            <NavLink to="/men-jewellery" style={navLinkStyle}>Men</NavLink>
           </nav>
 
           {/* Right: Search + AI + Account + Wishlist + Bag */}
