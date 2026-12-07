@@ -4,12 +4,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MessageSquare, X, Send, Sparkles } from 'lucide-react';
 import { aiApi } from '../../services/aiApi';
-import { setAssistantOpen } from '../../redux/slices/uiSlice';
+import { setAssistantOpen, setCartDrawerOpen } from '../../redux/slices/uiSlice';
 import { formatCurrency, getEffectivePrice } from '../../utils/formatters';
 
 export default function AiAssistantWidget() {
   const dispatch = useDispatch();
   const open = useSelector((s) => s.ui.assistantOpen);
+  const cartDrawerOpen = useSelector((s) => s.ui.cartDrawerOpen);
+  const cartHasFooter = useSelector((s) => Boolean(s.auth.user && s.cart.items.length > 0));
   const user = useSelector((s) => s.auth.user);
 
   const [input, setInput] = useState('');
@@ -84,8 +86,16 @@ export default function AiAssistantWidget() {
     }
   };
 
+  const conciergeDockClass = [
+    'concierge-dock-root',
+    cartDrawerOpen ? 'concierge-dock-root--drawer-open' : '',
+    cartDrawerOpen && cartHasFooter ? 'concierge-dock-root--has-footer' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div style={{ position: 'fixed', bottom: 24, right: 92, zIndex: 1350 }}>
+    <div className={conciergeDockClass} data-testid="concierge-dock-root">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -222,7 +232,14 @@ export default function AiAssistantWidget() {
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
         aria-label="Toggle AI Shopping Assistant"
-        onClick={() => dispatch(setAssistantOpen(!open))}
+        data-testid="concierge-trigger"
+        className="concierge-fab"
+        onClick={() => {
+          if (!open && cartDrawerOpen) {
+            dispatch(setCartDrawerOpen(false));
+          }
+          dispatch(setAssistantOpen(!open));
+        }}
         style={{
           display: 'inline-flex',
           alignItems: 'center',

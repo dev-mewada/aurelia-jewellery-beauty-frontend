@@ -1,8 +1,8 @@
-.voice-dock-root {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 1260;
+@media (max-width: 679px) {
+  .voice-dock-root--drawer-open .voice-fab {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .voice-fab {
@@ -121,10 +121,6 @@
 }
 
 @media (max-width: 640px) {
-  .voice-dock-root {
-    right: 0.9rem;
-    bottom: 0.9rem;
-  }
   .voice-panel {
     right: 0.6rem;
     left: 0.6rem;
@@ -136,6 +132,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .voice-dock-root,
+  .concierge-dock-root,
   .voice-fab,
   .voice-fab__pulse,
   .voice-waveform--listening .voice-waveform__bar,
