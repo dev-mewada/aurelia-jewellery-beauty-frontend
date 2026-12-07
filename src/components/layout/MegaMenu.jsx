@@ -1,18 +1,19 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { DEPARTMENT_TAXONOMY } from '../../theme/brand';
 
 export default function MegaMenu({ activeDepartment, onClose, onOpenBeautyFinder }) {
+  const reduced = useReducedMotion();
   const active = DEPARTMENT_TAXONOMY.find((d) => d.key === activeDepartment);
   if (!active) return null;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: -6 }}
+      initial={reduced ? false : { opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.2 }}
+      exit={reduced ? undefined : { opacity: 0, y: -8 }}
+      transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
       onMouseLeave={onClose}
       style={{
         position: 'absolute',
@@ -47,6 +48,7 @@ export default function MegaMenu({ activeDepartment, onClose, onOpenBeautyFinder
                 key={item.path}
                 to={item.path}
                 onClick={onClose}
+                className="link-luxury"
                 style={{
                   fontSize: '0.92rem',
                   color: '#202020',

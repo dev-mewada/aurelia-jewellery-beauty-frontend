@@ -78,6 +78,7 @@ export default function HomePage() {
           overflow: 'hidden',
         }}
       >
+        {!reduced && <div className="hero-gold-sheen" aria-hidden="true" />}
         <div
           className="container-luxury"
           style={{
@@ -86,6 +87,8 @@ export default function HomePage() {
             gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
             gap: '3rem',
             alignItems: 'center',
+            position: 'relative',
+            zIndex: 1,
           }}
         >
           <motion.div
@@ -254,24 +257,28 @@ export default function HomePage() {
       {/* Primary Product Section: Discover Jewellery */}
       <section style={{ paddingBottom: 'var(--section-py)' }}>
         <div className="container-luxury">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.75rem', flexWrap: 'wrap', gap: 12 }}>
-            <div>
-              <p className="eyebrow">Signature Fine &amp; Demi-Fine</p>
-              <h2 className="section-heading">Discover Jewellery</h2>
+          <ScrollReveal>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.75rem', flexWrap: 'wrap', gap: 12 }}>
+              <div>
+                <p className="eyebrow">Signature Fine &amp; Demi-Fine</p>
+                <h2 className="section-heading">Discover Jewellery</h2>
+              </div>
+              <Link to="/jewellery" className="btn-luxury btn-luxury-outline" style={{ padding: '0.6rem 1.2rem' }}>
+                Explore Jewellery
+              </Link>
             </div>
-            <Link to="/jewellery" className="btn-luxury btn-luxury-outline" style={{ padding: '0.6rem 1.2rem' }}>
-              Explore Jewellery
-            </Link>
-          </div>
+          </ScrollReveal>
 
           {loading ? (
             <ProductGridSkeleton count={4} />
           ) : jewellery.length > 0 ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
+            <StaggerGrid style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
               {jewellery.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <StaggerItem key={p.id}>
+                  <ProductCard product={p} />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           ) : (
             <EmptyState
               eyebrow="Live Catalogue"
@@ -304,33 +311,33 @@ export default function HomePage() {
             )}
 
             {accessories.length > 0 && (
-              <div>
+              <ScrollReveal>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.5rem' }}>
                   <div>
                     <p className="eyebrow">Leather, Eyewear &amp; Silk</p>
                     <h2 className="section-heading">Refined Accessories</h2>
                   </div>
-                  <Link to="/accessories" style={{ textDecoration: 'underline' }}>Shop Accessories</Link>
+                  <Link to="/accessories" className="link-luxury" style={{ textDecoration: 'underline' }}>Shop Accessories</Link>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
                   {accessories.map((p) => <ProductCard key={p.id} product={p} />)}
                 </div>
-              </div>
+              </ScrollReveal>
             )}
 
             {beauty.length > 0 && (
-              <div>
+              <ScrollReveal delay={0.05}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.5rem' }}>
                   <div>
                     <p className="eyebrow">Skin &amp; Complexion</p>
                     <h2 className="section-heading">Botanical Beauty</h2>
                   </div>
-                  <Link to="/beauty" style={{ textDecoration: 'underline' }}>Shop Beauty</Link>
+                  <Link to="/beauty" className="link-luxury" style={{ textDecoration: 'underline' }}>Shop Beauty</Link>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
                   {beauty.map((p) => <ProductCard key={p.id} product={p} />)}
                 </div>
-              </div>
+              </ScrollReveal>
             )}
           </div>
         </section>
