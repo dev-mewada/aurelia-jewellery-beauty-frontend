@@ -95,6 +95,11 @@ export default function RegisterPage() {
                 {...register('password', {
                   required: 'Password is required.',
                   minLength: { value: 8, message: 'Minimum 8 characters.' },
+                  validate: {
+                    upper: (v) => /[A-Z]/.test(v) || 'Include at least one uppercase letter.',
+                    lower: (v) => /[a-z]/.test(v) || 'Include at least one lowercase letter.',
+                    number: (v) => /[0-9]/.test(v) || 'Include at least one number.',
+                  },
                 })}
                 style={{ width: '100%', padding: '0.68rem', border: '1px solid #E5DCCD' }}
               />
