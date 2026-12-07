@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import MobileDrawer from '../components/layout/MobileDrawer';
@@ -7,6 +8,8 @@ import QuickViewModal from '../components/product/QuickViewModal';
 import AiAssistantWidget from '../components/ai/AiAssistantWidget';
 import VisualSearchModal from '../components/ai/VisualSearchModal';
 import BeautyFinderModal from '../components/ai/BeautyFinderModal';
+
+const VoiceAssistant = lazy(() => import('../components/voice/VoiceAssistant'));
 
 export default function MainLayout() {
   return (
@@ -21,6 +24,9 @@ export default function MainLayout() {
         <Outlet />
       </main>
       <AiAssistantWidget />
+      <Suspense fallback={null}>
+        <VoiceAssistant />
+      </Suspense>
       <Footer />
     </div>
   );
