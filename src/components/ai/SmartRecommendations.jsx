@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { aiApi } from '../../services/aiApi';
 import { getRecentlyViewedIds } from '../../hooks/useRecentlyViewed';
 import ProductCard from '../product/ProductCard';
+import { sortProductsByDepartmentPriority } from '../../utils/categoryPriority';
 
 export default function SmartRecommendations({ productId = null, title = 'Curated For You' }) {
   const [items, setItems] = useState([]);
@@ -15,7 +16,7 @@ export default function SmartRecommendations({ productId = null, title = 'Curate
         ...(recentIds.length ? { recentIds: recentIds.join(',') } : {}),
       })
       .then((res) => {
-        if (active) setItems(res.items || []);
+        if (active) setItems(sortProductsByDepartmentPriority(res.items || []));
       })
       .catch(() => {
         if (active) setItems([]);

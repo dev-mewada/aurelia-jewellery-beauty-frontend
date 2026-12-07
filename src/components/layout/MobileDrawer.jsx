@@ -32,7 +32,10 @@ export default function MobileDrawer() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <Link to="/" onClick={close} style={{ fontWeight: 600 }}>Home</Link>
-          <Link to="/shop" onClick={close} style={{ fontWeight: 600 }}>Shop All</Link>
+          <Link to="/jewellery" onClick={close} style={{ fontWeight: 600, color: '#49372F' }}>Jewellery</Link>
+          <Link to="/beauty" onClick={close} style={{ fontWeight: 600 }}>Beauty</Link>
+          <Link to="/accessories" onClick={close} style={{ fontWeight: 600 }}>Accessories</Link>
+          <Link to="/shop" onClick={close} style={{ fontWeight: 500, fontSize: '0.92rem' }}>Shop All</Link>
           {DEPARTMENT_TAXONOMY.map((dept) => (
             <div key={dept.key} style={{ borderTop: '1px solid #E5DCCD', paddingTop: '0.75rem' }}>
               <Link to={dept.path} onClick={close} className="eyebrow" style={{ display: 'block', marginBottom: 6 }}>

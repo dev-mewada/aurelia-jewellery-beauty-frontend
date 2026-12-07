@@ -76,10 +76,15 @@ export function useVoiceAssistant() {
           .slice(-6)
           .map((m) => ({ role: m.role, text: String(m.text || '').slice(0, 350) }));
 
+        const currentProductSlug = location.pathname.startsWith('/product/')
+          ? location.pathname.slice('/product/'.length).split('/')[0] || undefined
+          : undefined;
+
         const res = await voiceAssistantService.sendMessage({
           message: cleanText,
           language,
           sessionKey,
+          currentProductSlug,
           history: recentHistory,
         });
 
@@ -120,7 +125,7 @@ export function useVoiceAssistant() {
         setSending(false);
       }
     },
-    [dispatch, language, messages, sending, sessionKey, speechSynth]
+    [dispatch, language, location.pathname, messages, sending, sessionKey, speechSynth]
   );
 
   const speechRec = useSpeechRecognition({

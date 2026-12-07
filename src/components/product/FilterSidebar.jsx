@@ -1,4 +1,7 @@
+import { sortCategoriesByPriority } from '../../utils/categoryPriority';
+
 export default function FilterSidebar({ filters, onChange, onReset, categories = [] }) {
+  const orderedCategories = sortCategoriesByPriority(categories);
   return (
     <aside
       aria-label="Catalogue Filters"
@@ -41,12 +44,12 @@ export default function FilterSidebar({ filters, onChange, onReset, categories =
         >
           <option value="">All Departments</option>
           <option value="jewellery">Jewellery</option>
-          <option value="beauty">Beauty &amp; Skincare</option>
           <option value="accessories">Accessories</option>
+          <option value="beauty">Beauty &amp; Skincare</option>
         </select>
       </div>
 
-      {categories.length > 0 && (
+      {orderedCategories.length > 0 && (
         <div>
           <label htmlFor="filter-category" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: 6 }}>
             Category
@@ -58,7 +61,7 @@ export default function FilterSidebar({ filters, onChange, onReset, categories =
             style={{ width: '100%', padding: '0.55rem', border: '1px solid #E5DCCD', background: '#F5EFE6' }}
           >
             <option value="">All Categories</option>
-            {categories.map((cat) => (
+            {orderedCategories.map((cat) => (
               <option key={cat.id} value={cat.slug}>
                 {cat.name}
               </option>
