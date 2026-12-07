@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Badge, IconButton, Menu, MenuItem } from '@mui/material';
 import { Menu as MenuIcon, Heart, ShoppingBag, User, Sparkles } from 'lucide-react';
 import { BRAND_CONFIG } from '../../theme/brand';
@@ -25,6 +25,7 @@ export default function Navbar() {
   const user = useSelector((s) => s.auth.user);
   const cartCount = useSelector((s) => s.cart.summary.itemCount);
   const wishlistCount = useSelector((s) => s.wishlist.count);
+  const reduced = useReducedMotion();
 
   const navLinkStyle = ({ isActive }) => ({
     fontSize: '0.82rem',
@@ -35,6 +36,7 @@ export default function Navbar() {
     borderBottom: isActive ? '1.5px solid #C6A46A' : '1.5px solid transparent',
     paddingBlock: 4,
     whiteSpace: 'nowrap',
+    transition: reduced ? 'none' : 'color 0.25s ease, border-color 0.25s ease',
   });
 
   const handleLogout = async () => {
@@ -183,9 +185,17 @@ export default function Navbar() {
               onClick={() => dispatch(setCartDrawerOpen(true))}
               sx={{ color: '#202020' }}
             >
-              <Badge badgeContent={cartCount} color="secondary" overlap="circular">
-                <ShoppingBag size={19} />
-              </Badge>
+              <motion.span
+                key={cartCount}
+                initial={reduced ? false : { scale: 0.82 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+                style={{ display: 'inline-flex' }}
+              >
+                <Badge badgeContent={cartCount} color="secondary" overlap="circular">
+                  <ShoppingBag size={19} />
+                </Badge>
+              </motion.span>
             </IconButton>
           </div>
         </div>

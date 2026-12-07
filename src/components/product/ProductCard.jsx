@@ -80,14 +80,14 @@ export default function ProductCard({ product }) {
       className="editorial-card"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      whileHover={reduced ? undefined : { y: -4 }}
-      transition={{ duration: 0.25 }}
-      style={{ display: 'flex', flexDirection: 'column', position: 'relative' }}
+      whileHover={reduced ? undefined : { y: -5 }}
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      style={{ display: 'flex', flexDirection: 'column', position: 'relative', height: '100%' }}
     >
-      <div style={{ position: 'relative', overflow: 'hidden', aspectRatio: '4 / 5', background: '#F5EFE6' }}>
-        <Link to={`/product/${product.slug}`} style={{ display: 'block', width: '100%', height: '100%' }}>
+      <div style={{ position: 'relative', overflow: 'hidden', aspectRatio: '4 / 5', background: '#FAF7F2' }}>
+        <Link to={`/product/${product.slug}`} style={{ display: 'block', width: '100%', height: '100%', position: 'relative' }}>
           <img
-            src={hovered ? secondaryImg : primaryImg}
+            src={primaryImg}
             alt={product.name}
             loading="lazy"
             onError={(e) => {
@@ -97,10 +97,36 @@ export default function ProductCard({ product }) {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              transition: reduced ? 'none' : 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-              transform: hovered && !reduced ? 'scale(1.05)' : 'scale(1)',
+              transition: reduced
+                ? 'none'
+                : 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease',
+              transform: hovered && !reduced ? 'scale(1.06)' : 'scale(1)',
+              opacity: hovered && secondaryImg !== primaryImg && !reduced ? 0 : 1,
             }}
           />
+          {secondaryImg && secondaryImg !== primaryImg && (
+            <img
+              src={secondaryImg}
+              alt={`${product.name} alternate angle`}
+              loading="lazy"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transition: reduced
+                  ? 'none'
+                  : 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease',
+                transform: hovered && !reduced ? 'scale(1.06)' : 'scale(1.02)',
+                opacity: hovered && !reduced ? 1 : 0,
+                pointerEvents: 'none',
+              }}
+            />
+          )}
         </Link>
 
         {/* Badges */}
@@ -124,10 +150,13 @@ export default function ProductCard({ product }) {
 
         {/* Action Buttons */}
         <div style={{ position: 'absolute', top: 12, right: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <button
+          <motion.button
             type="button"
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
             onClick={handleWishlist}
+            whileTap={reduced ? undefined : { scale: 0.85 }}
+            animate={isWishlisted && !reduced ? { scale: [1, 1.18, 1] } : undefined}
+            transition={{ duration: 0.28 }}
             style={{
               width: 34,
               height: 34,
@@ -142,11 +171,12 @@ export default function ProductCard({ product }) {
             }}
           >
             <Heart size={15} fill={isWishlisted ? '#9B2C2C' : 'none'} />
-          </button>
-          <button
+          </motion.button>
+          <motion.button
             type="button"
             aria-label="Quick view product"
             onClick={() => dispatch(setQuickViewSlug(product.slug))}
+            whileTap={reduced ? undefined : { scale: 0.9 }}
             style={{
               width: 34,
               height: 34,
@@ -161,7 +191,7 @@ export default function ProductCard({ product }) {
             }}
           >
             <Eye size={15} />
-          </button>
+          </motion.button>
         </div>
       </div>
 

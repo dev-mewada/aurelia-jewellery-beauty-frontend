@@ -71,10 +71,12 @@ button {
 
 .editorial-card:hover {
   border-color: var(--color-gold);
-  box-shadow: var(--shadow-elevated);
+  box-shadow: 0 18px 42px rgba(32, 32, 32, 0.1), 0 0 0 1px rgba(198, 164, 106, 0.25);
 }
 
 .btn-luxury {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -92,10 +94,28 @@ button {
   transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.2s ease;
 }
 
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(245, 239, 230, 0.22) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-luxury:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
 .btn-luxury:hover:not(:disabled) {
   background: var(--color-brown);
   border-color: var(--color-brown);
   transform: translateY(-1px);
+}
+
+.btn-luxury:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-luxury:disabled {
@@ -160,16 +180,65 @@ button {
   100% { background-position: -200% 0; }
 }
 
+@keyframes galleryFloatBreath {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+@keyframes heroGoldGlow {
+  0%, 100% {
+    opacity: 0.32;
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: translate3d(4%, 2%, 0) scale(1.06);
+  }
+}
+
+.gallery-showcase-ambient {
+  animation: galleryFloatBreath 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-gold-sheen {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 72% 32%, rgba(198, 164, 106, 0.22), transparent 56%);
+  pointer-events: none;
+  animation: heroGoldGlow 11s ease-in-out infinite;
+}
+
+.link-luxury {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.25s ease;
+}
+
+.link-luxury:hover {
+  color: var(--color-gold-dark);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .skeleton-shimmer {
-    animation: none;
+  .skeleton-shimmer,
+  .gallery-showcase-ambient,
+  .hero-gold-sheen {
+    animation: none !important;
   }
   .editorial-card,
-  .btn-luxury {
-    transition: none;
+  .btn-luxury,
+  .btn-luxury::after,
+  .link-luxury {
+    transition: none !important;
   }
 }
 
@@ -187,5 +256,37 @@ button {
   }
   .account-layout-grid {
     grid-template-columns: 260px 1fr;
+  }
+}
+
+.product-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.product-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 76px));
+  gap: 0.65rem;
+  order: 2;
+}
+
+.product-gallery-stage {
+  order: 1;
+}
+
+@media (min-width: 640px) {
+  .product-gallery-grid--multi {
+    grid-template-columns: 84px 1fr;
+    gap: 1rem;
+  }
+  .product-gallery-thumbs {
+    display: flex;
+    flex-direction: column;
+    order: 1;
+  }
+  .product-gallery-stage {
+    order: 2;
   }
 }
