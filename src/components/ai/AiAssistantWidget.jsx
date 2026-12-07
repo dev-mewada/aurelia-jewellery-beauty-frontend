@@ -85,7 +85,7 @@ export default function AiAssistantWidget() {
   };
 
   return (
-    <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 1350 }}>
+    <div style={{ position: 'fixed', bottom: 24, right: 92, zIndex: 1350 }}>
       <AnimatePresence>
         {open && (
           <motion.div

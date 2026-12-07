@@ -50,6 +50,11 @@ const cartSlice = createSlice({
       state.items = [];
       state.summary = emptySummary;
     },
+    syncCartSnapshot(state, action) {
+      state.items = action.payload?.items || [];
+      state.summary = action.payload?.summary || emptySummary;
+      state.loading = false;
+    },
   },
   extraReducers: (builder) => {
     const applyCart = (state, action) => {
@@ -71,5 +76,5 @@ const cartSlice = createSlice({
   },
 });
 
-export const { resetCart } = cartSlice.actions;
+export const { resetCart, syncCartSnapshot } = cartSlice.actions;
 export default cartSlice.reducer;
