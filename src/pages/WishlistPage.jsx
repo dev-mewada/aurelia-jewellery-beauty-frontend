@@ -23,7 +23,7 @@ export default function WishlistPage() {
             actionTo="/shop"
           />
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
+          <div className="product-grid-responsive">
             {items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

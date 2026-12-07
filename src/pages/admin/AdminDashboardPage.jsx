@@ -68,7 +68,7 @@ export default function AdminDashboardPage() {
           ))}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
           <div style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '1.5rem' }}>
             <h2 className="font-display" style={{ fontSize: '1.45rem', margin: '0 0 1rem' }}>30-Day Sales Momentum</h2>
             {!stats?.salesSeries?.length ? (

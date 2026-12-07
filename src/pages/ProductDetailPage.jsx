@@ -151,8 +151,8 @@ export default function ProductDetailPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-            gap: '3rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+            gap: 'clamp(1.75rem, 4vw, 3rem)',
             alignItems: 'start',
           }}
         >
@@ -287,7 +287,7 @@ export default function ProductDetailPage() {
                 <strong>Specifications &amp; Material Details</strong>
               </AccordionSummary>
               <AccordionDetails>
-                <dl style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '0.45rem 1rem', margin: 0, fontSize: '0.88rem' }}>
+                <dl className="spec-dl">
                   {product.material && <><dt style={{ color: '#49372F' }}>Material</dt><dd style={{ margin: 0 }}>{product.material}</dd></>}
                   {product.color && <><dt style={{ color: '#49372F' }}>Finish / Tone</dt><dd style={{ margin: 0 }}>{product.color}</dd></>}
                   {product.size && <><dt style={{ color: '#49372F' }}>Size / Volume</dt><dd style={{ margin: 0 }}>{product.size}</dd></>}
@@ -313,7 +313,7 @@ export default function ProductDetailPage() {
 
         {/* Reviews Section */}
         <section style={{ marginTop: '4rem', paddingTop: '3rem', borderTop: '1px solid #E5DCCD' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '2.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
             <div>
               <p className="eyebrow">Client Impressions</p>
               <h2 className="section-heading" style={{ marginBottom: '1.25rem' }}>Reviews</h2>
@@ -389,7 +389,7 @@ export default function ProductDetailPage() {
           <section style={{ marginTop: '4rem' }}>
             <p className="eyebrow">Pairings</p>
             <h2 className="section-heading" style={{ marginBottom: '1.5rem' }}>Related Pieces</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.5rem' }}>
+            <div className="product-grid-responsive">
               {relatedProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

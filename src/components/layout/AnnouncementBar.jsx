@@ -17,11 +17,12 @@ export default function AnnouncementBar() {
       style={{
         background: '#202020',
         color: '#F5EFE6',
-        fontSize: '0.72rem',
-        letterSpacing: '0.16em',
+        fontSize: 'clamp(0.64rem, 1.8vw, 0.72rem)',
+        letterSpacing: '0.11em',
         textTransform: 'uppercase',
         textAlign: 'center',
-        padding: '0.5rem 1rem',
+        padding: '0.48rem 0.75rem',
+        lineHeight: 1.4,
         borderBottom: '1px solid rgba(198, 164, 106, 0.28)',
       }}
     >

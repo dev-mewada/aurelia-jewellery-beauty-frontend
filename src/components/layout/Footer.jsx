@@ -75,7 +75,7 @@ export default function Footer() {
             <p style={{ fontSize: '0.85rem', color: '#D9B8B0', lineHeight: 1.6, margin: '0 0 1rem' }}>
               Receive private collection previews, skincare formulation notes, and seasonal runway invitations.
             </p>
-            <form onSubmit={handleSubscribe} style={{ display: 'flex', gap: 6 }}>
+            <form onSubmit={handleSubscribe} style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               <input
                 type="email"
                 required
@@ -83,7 +83,8 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 style={{
-                  flex: 1,
+                  flex: '1 1 160px',
+                  minWidth: 0,
                   padding: '0.68rem 0.8rem',
                   background: '#2C2A28',
                   border: '1px solid #49372F',

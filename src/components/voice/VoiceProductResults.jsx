@@ -10,7 +10,7 @@ export default function VoiceProductResults({ products = [], comparison = null, 
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))',
             gap: '0.4rem',
             padding: '0.5rem',
             background: '#1E1C19',

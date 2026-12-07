@@ -113,7 +113,7 @@ export default function CheckoutPage() {
         <p className="eyebrow">Insured Delivery</p>
         <h1 className="section-heading" style={{ marginBottom: '2rem' }}>Checkout</h1>
 
-        <form onSubmit={handleCheckout} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
+        <form onSubmit={handleCheckout} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'clamp(1.5rem, 4vw, 2rem)', alignItems: 'start' }}>
           <div style={{ display: 'grid', gap: '1.5rem' }}>
             {/* Shipping Address */}
             <section style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '1.5rem' }}>
@@ -160,7 +160,7 @@ export default function CheckoutPage() {
                   ))}
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+                <div className="form-grid-2">
                   <input required placeholder="Recipient Full Name" value={newAddress.recipientName} onChange={(e) => setNewAddress({ ...newAddress, recipientName: e.target.value })} style={{ padding: '0.6rem', border: '1px solid #E5DCCD' }} />
                   <input required placeholder="Phone Number" value={newAddress.phone} onChange={(e) => setNewAddress({ ...newAddress, phone: e.target.value })} style={{ padding: '0.6rem', border: '1px solid #E5DCCD' }} />
                   <input required placeholder="Address Line 1" value={newAddress.line1} onChange={(e) => setNewAddress({ ...newAddress, line1: e.target.value })} style={{ gridColumn: '1 / -1', padding: '0.6rem', border: '1px solid #E5DCCD' }} />

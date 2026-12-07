@@ -56,6 +56,7 @@ export default function CartDrawer() {
         {/* Fixed Header */}
         <div
           data-testid="cart-drawer-header"
+          className="cart-drawer-header"
           style={{
             flexShrink: 0,
             padding: '1.15rem 1.35rem',
@@ -183,6 +184,7 @@ export default function CartDrawer() {
         {hasFooter && (
           <div
             data-testid="cart-drawer-footer"
+            className="cart-drawer-footer"
             style={{
               flexShrink: 0,
               position: 'relative',

@@ -85,7 +85,7 @@ export default function AddressesPage() {
 
         <div style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '1.75rem' }}>
           <h3 className="font-display" style={{ fontSize: '1.5rem', margin: '0 0 1rem' }}>Add New Address</h3>
-          <form onSubmit={handleCreate} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+          <form onSubmit={handleCreate} className="form-grid-2">
             <input required placeholder="Label (Home, Studio)" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} style={{ padding: '0.6rem', border: '1px solid #E5DCCD' }} />
             <input required placeholder="Recipient Name" value={form.recipientName} onChange={(e) => setForm({ ...form, recipientName: e.target.value })} style={{ padding: '0.6rem', border: '1px solid #E5DCCD' }} />
             <input required placeholder="Phone Number" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} style={{ padding: '0.6rem', border: '1px solid #E5DCCD' }} />

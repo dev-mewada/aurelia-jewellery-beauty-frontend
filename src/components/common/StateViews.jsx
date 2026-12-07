@@ -67,13 +67,7 @@ export function ErrorState({ title = 'Unable to load content', message, onRetry 
 
 export function ProductGridSkeleton({ count = 8 }) {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-        gap: '1.5rem',
-      }}
-    >
+    <div className="product-grid-responsive">
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}

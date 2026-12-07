@@ -35,13 +35,7 @@ export default function SmartRecommendations({ productId = null, title = 'Curate
         <h2 className="section-heading" style={{ marginBottom: '1.75rem' }}>
           {title}
         </h2>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-            gap: '1.5rem',
-          }}
-        >
+        <div className="product-grid-responsive">
           {items.slice(0, 4).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

@@ -195,7 +195,7 @@ export default function ProductCard({ product }) {
         </div>
       </div>
 
-      <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', flex: 1, gap: 6 }}>
+      <div className="product-card-body">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#49372F', textTransform: 'uppercase', letterSpacing: '0.12em' }}>
           <span>{product.category_name || product.department}</span>
           {Number(product.review_count) > 0 && (
@@ -207,8 +207,8 @@ export default function ProductCard({ product }) {
 
         <Link
           to={`/product/${product.slug}`}
-          className="font-display"
-          style={{ fontSize: '1.22rem', fontWeight: 600, lineHeight: 1.25, color: '#202020' }}
+          className="font-display product-card-title"
+          style={{ fontWeight: 600, color: '#202020' }}
         >
           {product.name}
         </Link>
@@ -226,10 +226,9 @@ export default function ProductCard({ product }) {
 
         <button
           type="button"
-          className="btn-luxury"
+          className="btn-luxury product-card-cta"
           disabled={!inStock || adding}
           onClick={handleAddToCart}
-          style={{ width: '100%', padding: '0.62rem 1rem', marginTop: 8, fontSize: '0.74rem' }}
         >
           <ShoppingBag size={14} />
           {!inStock ? 'Out of Stock' : adding ? 'Adding...' : 'Add to Bag'}
