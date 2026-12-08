@@ -1,4 +1,5 @@
 import apiClient from './apiClient';
+import { catalogApi } from './catalogApi';
 
 export const adminApi = {
   async getDashboard(params = {}) {
@@ -26,18 +27,22 @@ export const adminApi = {
   },
   async createProduct(payload) {
     const res = await apiClient.post('/admin/products', payload);
+    catalogApi.invalidateCache();
     return res.data.data.product;
   },
   async updateProduct(id, payload) {
     const res = await apiClient.put(`/admin/products/${id}`, payload);
+    catalogApi.invalidateCache();
     return res.data.data.product;
   },
   async deleteProduct(id) {
     const res = await apiClient.delete(`/admin/products/${id}`);
+    catalogApi.invalidateCache();
     return res.data;
   },
   async adjustInventory(payload) {
     const res = await apiClient.post('/admin/inventory/adjust', payload);
+    catalogApi.invalidateCache();
     return res.data;
   },
   async getCategories() {
@@ -46,14 +51,17 @@ export const adminApi = {
   },
   async createCategory(payload) {
     const res = await apiClient.post('/admin/categories', payload);
+    catalogApi.invalidateCache();
     return res.data.data.category;
   },
   async updateCategory(id, payload) {
     const res = await apiClient.put(`/admin/categories/${id}`, payload);
+    catalogApi.invalidateCache();
     return res.data.data.category;
   },
   async deleteCategory(id) {
     const res = await apiClient.delete(`/admin/categories/${id}`);
+    catalogApi.invalidateCache();
     return res.data;
   },
   async getOrders(params = {}) {
@@ -96,10 +104,12 @@ export const adminApi = {
   },
   async createBanner(payload) {
     const res = await apiClient.post('/admin/banners', payload);
+    catalogApi.invalidateCache();
     return res.data.data.banner;
   },
   async deleteBanner(id) {
     const res = await apiClient.delete(`/admin/banners/${id}`);
+    catalogApi.invalidateCache();
     return res.data;
   },
   async getReviews() {
@@ -108,6 +118,7 @@ export const adminApi = {
   },
   async moderateReview(id, status) {
     const res = await apiClient.patch(`/admin/reviews/${id}`, { status });
+    catalogApi.invalidateCache();
     return res.data;
   },
 };

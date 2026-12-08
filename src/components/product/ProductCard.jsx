@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -14,7 +14,7 @@ import {
   createEditorialSvgPlaceholder,
 } from '../../utils/formatters';
 
-export default function ProductCard({ product }) {
+function ProductCard({ product }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
@@ -23,9 +23,10 @@ export default function ProductCard({ product }) {
   const [adding, setAdding] = useState(false);
   const addingLockRef = useRef(false);
 
-  const user = useSelector((s) => s.auth.user);
-  const wishlistItems = useSelector((s) => s.wishlist.items);
-  const isWishlisted = wishlistItems.some((item) => item.id === product.id);
+  const isAuthenticated = useSelector((s) => Boolean(s.auth.user?.id));
+  const isWishlisted = useSelector((s) =>
+    s.wishlist.items.some((item) => item.id === product.id)
+  );
 
   const primaryImg = getProductImage(product);
   const secondaryImg = product.images?.[1]?.image_url || primaryImg;
@@ -35,7 +36,7 @@ export default function ProductCard({ product }) {
 
   const handleAddToCart = async (e) => {
     e.preventDefault();
-    if (!user) {
+    if (!isAuthenticated) {
       dispatch(pushToast({ severity: 'info', message: 'Please login to add items to your cart.' }));
       navigate('/login', { state: { from: `${location.pathname}${location.search}` } });
       return;
@@ -57,7 +58,7 @@ export default function ProductCard({ product }) {
 
   const handleWishlist = async (e) => {
     e.preventDefault();
-    if (!user) {
+    if (!isAuthenticated) {
       dispatch(pushToast({ severity: 'info', message: 'Please login to save items to your wishlist.' }));
       navigate('/login', { state: { from: `${location.pathname}${location.search}` } });
       return;
@@ -90,6 +91,7 @@ export default function ProductCard({ product }) {
             src={primaryImg}
             alt={product.name}
             loading="lazy"
+            decoding="async"
             onError={(e) => {
               e.currentTarget.src = createEditorialSvgPlaceholder(product.name, product.category_name);
             }}
@@ -109,6 +111,7 @@ export default function ProductCard({ product }) {
               src={secondaryImg}
               alt={`${product.name} alternate angle`}
               loading="lazy"
+              decoding="async"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
@@ -237,3 +240,5 @@ export default function ProductCard({ product }) {
     </motion.article>
   );
 }
+
+export default memo(ProductCard);

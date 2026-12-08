@@ -36,21 +36,17 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      catalogApi.getProducts({ department: 'jewellery', limit: 8 }).catch(() => ({ products: [] })),
-      catalogApi.getProducts({ bestSeller: 'true', limit: 12 }).catch(() => ({ products: [] })),
-      catalogApi.getProducts({ department: 'accessories', limit: 4 }).catch(() => ({ products: [] })),
-      catalogApi.getProducts({ department: 'beauty', limit: 4 }).catch(() => ({ products: [] })),
-      catalogApi.getBanners('hero').catch(() => []),
-    ])
-      .then(([jew, best, acc, beau, heroBanners]) => {
+    catalogApi
+      .getHomeShowcase()
+      .then((home) => {
         if (!active) return;
-        setJewellery(jew.products || []);
-        setBestSellers(sortProductsByDepartmentPriority(best.products || []));
-        setAccessories(acc.products || []);
-        setBeauty(beau.products || []);
-        setBanners(heroBanners || []);
+        setJewellery(home.jewellery || []);
+        setBestSellers(sortProductsByDepartmentPriority(home.bestSellers || []));
+        setAccessories(home.accessories || []);
+        setBeauty(home.beauty || []);
+        setBanners(home.banners || []);
       })
+      .catch(() => {})
       .finally(() => {
         if (active) setLoading(false);
       });
