@@ -18,12 +18,9 @@ export const catalogApi = {
     invalidateClientCatalog();
   },
   async getHomeShowcase() {
-    if (
-      typeof catalogApi.getProducts?.mock === 'object' ||
-      typeof catalogApi.getBanners?.mock === 'object'
-    ) {
+    const fetchLegacyParallelShowcase = async () => {
       const [jewellery, bestSellers, accessories, beauty, banners] = await Promise.all([
-        catalogApi.getProducts({ department: 'jewellery', limit: 8 }).catch(() => ({ products: [] })),
+        catalogApi.getProducts({ department: 'jewellery', limit: 8 }),
         catalogApi.getProducts({ bestSeller: 'true', limit: 12 }).catch(() => ({ products: [] })),
         catalogApi.getProducts({ department: 'accessories', limit: 4 }).catch(() => ({ products: [] })),
         catalogApi.getProducts({ department: 'beauty', limit: 4 }).catch(() => ({ products: [] })),
@@ -37,19 +34,33 @@ export const catalogApi = {
         beauty: beauty.products || [],
         banners: banners || [],
       };
+    };
+
+    if (
+      typeof catalogApi.getProducts?.mock === 'object' ||
+      typeof catalogApi.getBanners?.mock === 'object'
+    ) {
+      return fetchLegacyParallelShowcase();
     }
 
     const key = buildCacheKey('home', { v: 1 });
     return cachedRequest(key, 60_000, async () => {
-      const res = await apiClient.get('/home');
-      const data = res.data.data;
-      if (Array.isArray(data?.categories)) {
-        cachedRequest(buildCacheKey('categories', {}), 120_000, async () => data.categories);
+      try {
+        const res = await apiClient.get('/home');
+        const data = res.data.data;
+        if (Array.isArray(data?.categories)) {
+          cachedRequest(buildCacheKey('categories', {}), 120_000, async () => data.categories);
+        }
+        if (Array.isArray(data?.banners)) {
+          cachedRequest(buildCacheKey('banners', { placement: 'hero' }), 120_000, async () => data.banners);
+        }
+        return data;
+      } catch (err) {
+        if (err?.status === 404) {
+          return fetchLegacyParallelShowcase();
+        }
+        throw err;
       }
-      if (Array.isArray(data?.banners)) {
-        cachedRequest(buildCacheKey('banners', { placement: 'hero' }), 120_000, async () => data.banners);
-      }
-      return data;
     });
   },
   async getCategories(params = {}) {

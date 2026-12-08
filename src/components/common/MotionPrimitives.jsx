@@ -23,7 +23,7 @@ export function ScrollReveal({ children, delay = 0, className = '' }) {
       className={className}
       initial={reduced ? false : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : delay, ease: LUXURY_EASE }}
     >
       {children}
