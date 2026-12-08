@@ -75,45 +75,17 @@ export default function CataloguePage({
     );
 
     try {
-      if (!shouldApplyJewelleryPriority) {
-        const res = await catalogApi.getProducts(cleanParams);
-        setProducts(res.products || []);
-        setPagination(res.pagination || { page: 1, totalPages: 1, total: 0 });
-        return;
-      }
-
-      // On default All Products / un-scoped collections, enforce Jewellery -> Accessories -> Beauty
-      // priority across the full filtered set while preserving existing sort inside each tier.
-      const batchLimit = 60;
-      const firstPage = await catalogApi.getProducts({
+      const requestParams = {
         ...cleanParams,
-        page: 1,
-        limit: batchLimit,
-      });
-      let allItems = [...(firstPage.products || [])];
-      const apiTotalPages = Number(firstPage.pagination?.totalPages || 1);
-
-      if (apiTotalPages > 1) {
-        const extraPromises = [];
-        for (let p = 2; p <= apiTotalPages; p += 1) {
-          extraPromises.push(
-            catalogApi.getProducts({ ...cleanParams, page: p, limit: batchLimit })
-          );
-        }
-        const extraPages = await Promise.all(extraPromises);
-        extraPages.forEach((pg) => {
-          allItems = allItems.concat(pg.products || []);
-        });
-      }
-
-      const prioritized = sortProductsByDepartmentPriority(allItems, filters.sort);
-      const total = prioritized.length;
-      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-      const safePage = Math.min(Math.max(1, Number(filters.page || 1)), totalPages);
-      const start = (safePage - 1) * PAGE_SIZE;
-
-      setProducts(prioritized.slice(start, start + PAGE_SIZE));
-      setPagination({ page: safePage, totalPages, total, limit: PAGE_SIZE });
+        limit: PAGE_SIZE,
+        ...(shouldApplyJewelleryPriority ? { prioritizeDepartment: 'true' } : {}),
+      };
+      const res = await catalogApi.getProducts(requestParams);
+      const list = shouldApplyJewelleryPriority
+        ? sortProductsByDepartmentPriority(res.products || [], filters.sort)
+        : (res.products || []);
+      setProducts(list);
+      setPagination(res.pagination || { page: filters.page || 1, totalPages: 1, total: list.length, limit: PAGE_SIZE });
     } catch (err) {
       setError(err.message);
     } finally {

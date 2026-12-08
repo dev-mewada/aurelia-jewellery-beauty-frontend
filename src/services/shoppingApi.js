@@ -1,4 +1,5 @@
 import apiClient from './apiClient';
+import { catalogApi } from './catalogApi';
 
 export const shoppingApi = {
   async getCart() {
@@ -55,6 +56,7 @@ export const shoppingApi = {
   },
   async checkout(payload) {
     const res = await apiClient.post('/orders/checkout', payload);
+    catalogApi.invalidateCache();
     return res.data.data.order;
   },
   async getMyOrders() {
@@ -67,6 +69,7 @@ export const shoppingApi = {
   },
   async cancelOrder(id, reason) {
     const res = await apiClient.post(`/orders/${id}/cancel`, { reason });
+    catalogApi.invalidateCache();
     return res.data.data.order;
   },
 };

@@ -5,7 +5,7 @@ import { fetchCurrentUser, clearUser } from './redux/slices/authSlice';
 import { fetchCart, resetCart } from './redux/slices/cartSlice';
 import { fetchWishlist, resetWishlist } from './redux/slices/wishlistSlice';
 import { pushToast } from './redux/slices/uiSlice';
-import { ensureCsrfToken, setUnauthorizedHandler } from './services/apiClient';
+import { setUnauthorizedHandler } from './services/apiClient';
 import MainLayout from './layouts/MainLayout';
 import AccountLayout from './layouts/AccountLayout';
 import AdminLayout from './layouts/AdminLayout';
@@ -59,7 +59,6 @@ export default function App() {
       dispatch(resetWishlist());
       dispatch(pushToast({ severity: 'info', message: 'Your session expired. Please sign in again.' }));
     });
-    ensureCsrfToken();
     dispatch(fetchCurrentUser());
     return () => setUnauthorizedHandler(null);
   }, [dispatch]);

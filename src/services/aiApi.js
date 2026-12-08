@@ -1,9 +1,13 @@
 import apiClient from './apiClient';
+import { buildCacheKey, cachedRequest } from './apiCache';
 
 export const aiApi = {
   async getStatus() {
-    const res = await apiClient.get('/ai/status');
-    return res.data.data;
+    const key = buildCacheKey('ai-status', {});
+    return cachedRequest(key, 300_000, async () => {
+      const res = await apiClient.get('/ai/status');
+      return res.data.data;
+    });
   },
   async chat(payload) {
     const res = await apiClient.post('/ai/assistant/chat', payload);
@@ -14,8 +18,11 @@ export const aiApi = {
     return res.data.data.messages;
   },
   async getRecommendations(params = {}) {
-    const res = await apiClient.get('/ai/recommendations', { params });
-    return res.data.data;
+    const key = buildCacheKey('recommendations', params);
+    return cachedRequest(key, 45_000, async () => {
+      const res = await apiClient.get('/ai/recommendations', { params });
+      return res.data.data;
+    });
   },
   async beautyFinder(payload) {
     const res = await apiClient.post('/ai/beauty-finder', payload);
