@@ -42,7 +42,7 @@ export default function LoginPage() {
     <>
       <SeoHead title="Sign In" canonicalPath="/login" />
       <div className="container-luxury" style={{ paddingBlock: '4rem', maxWidth: 480 }}>
-        <div style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '2.25rem' }}>
+        <div className="auth-card-luxury">
           <p className="eyebrow">Client Access</p>
           <h1 className="font-display" style={{ fontSize: '2.25rem', margin: '0.25rem 0 1.25rem' }}>
             Sign In

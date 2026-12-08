@@ -20,8 +20,10 @@ export default function MegaMenu({ activeDepartment, onClose, onOpenBeautyFinder
         top: '100%',
         left: 0,
         right: 0,
+        maxHeight: 'calc(100vh - 110px)',
+        overflowY: 'auto',
         background: '#FFFFFF',
-        borderTop: '1px solid #E5DCCD',
+        borderTop: '2px solid #C6A46A',
         borderBottom: '1px solid #E5DCCD',
         boxShadow: '0 24px 48px rgba(32,32,32,0.1)',
         zIndex: 1100,
@@ -30,7 +32,7 @@ export default function MegaMenu({ activeDepartment, onClose, onOpenBeautyFinder
     >
       <div
         className="container-luxury"
-        style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2.5rem', alignItems: 'start' }}
+        style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.85fr) minmax(260px, 1fr)', gap: '2.5rem', alignItems: 'start' }}
       >
         <div>
           <p className="eyebrow" style={{ marginBottom: 14 }}>

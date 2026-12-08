@@ -81,8 +81,8 @@ function ProductCard({ product }) {
       className="editorial-card"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      whileHover={reduced ? undefined : { y: -5 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={reduced ? undefined : { y: -4 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       style={{ display: 'flex', flexDirection: 'column', position: 'relative', height: '100%' }}
     >
       <div style={{ position: 'relative', overflow: 'hidden', aspectRatio: '4 / 5', background: '#FAF7F2' }}>
@@ -161,11 +161,11 @@ function ProductCard({ product }) {
             animate={isWishlisted && !reduced ? { scale: [1, 1.18, 1] } : undefined}
             transition={{ duration: 0.28 }}
             style={{
-              width: 34,
-              height: 34,
+              width: 32,
+              height: 32,
               borderRadius: '50%',
               border: '1px solid #E5DCCD',
-              background: 'rgba(255,255,255,0.92)',
+              background: 'rgba(255,255,255,0.94)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -173,7 +173,7 @@ function ProductCard({ product }) {
               color: isWishlisted ? '#9B2C2C' : '#202020',
             }}
           >
-            <Heart size={15} fill={isWishlisted ? '#9B2C2C' : 'none'} />
+            <Heart size={14} fill={isWishlisted ? '#9B2C2C' : 'none'} />
           </motion.button>
           <motion.button
             type="button"
@@ -181,11 +181,11 @@ function ProductCard({ product }) {
             onClick={() => dispatch(setQuickViewSlug(product.slug))}
             whileTap={reduced ? undefined : { scale: 0.9 }}
             style={{
-              width: 34,
-              height: 34,
+              width: 32,
+              height: 32,
               borderRadius: '50%',
               border: '1px solid #E5DCCD',
-              background: 'rgba(255,255,255,0.92)',
+              background: 'rgba(255,255,255,0.94)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -193,7 +193,7 @@ function ProductCard({ product }) {
               color: '#202020',
             }}
           >
-            <Eye size={15} />
+            <Eye size={14} />
           </motion.button>
         </div>
       </div>

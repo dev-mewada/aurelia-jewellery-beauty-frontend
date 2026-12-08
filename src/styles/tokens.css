@@ -18,15 +18,16 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Spacing & Layout */
-  --container-max: 1360px;
-  --section-py: clamp(3rem, 6vw, 5.5rem);
+  --container-max: 1400px;
+  --section-py: clamp(2.75rem, 5.2vw, 4.75rem);
   --radius-sm: 2px;
   --radius-md: 6px;
   --radius-lg: 12px;
 
   /* Shadows */
-  --shadow-subtle: 0 4px 20px rgba(32, 32, 32, 0.05);
-  --shadow-elevated: 0 18px 48px rgba(32, 32, 32, 0.11);
+  --shadow-subtle: 0 4px 20px rgba(32, 32, 32, 0.045);
+  --shadow-hover: 0 12px 28px rgba(32, 32, 32, 0.08);
+  --shadow-elevated: 0 22px 48px rgba(32, 32, 32, 0.12);
 
   /* Transitions */
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);

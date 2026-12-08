@@ -90,21 +90,17 @@ export default function HomePage() {
       >
         {!reduced && <div className="hero-gold-sheen" aria-hidden="true" />}
         <div
-          className="container-luxury"
+          className="container-luxury home-hero-grid"
           style={{
-            paddingBlock: 'clamp(2.5rem, 5.5vw, 4.75rem)',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-            gap: 'clamp(2rem, 5vw, 3rem)',
-            alignItems: 'center',
+            paddingBlock: 'clamp(2.5rem, 4.5vw, 4rem)',
             position: 'relative',
             zIndex: 1,
           }}
         >
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 24 }}
+            initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="eyebrow" style={{ color: '#C6A46A' }}>
               Digital Runway · Edition 2026
@@ -112,10 +108,11 @@ export default function HomePage() {
             <h1
               className="font-display"
               style={{
-                fontSize: 'clamp(2.8rem, 6vw, 4.9rem)',
+                fontSize: 'clamp(2.45rem, 4.8vw, 4.45rem)',
                 fontWeight: 500,
-                lineHeight: 1.02,
-                margin: '0.6rem 0 1.25rem',
+                lineHeight: 1.03,
+                letterSpacing: '-0.015em',
+                margin: '0.55rem 0 1.1rem',
               }}
             >
               {activeHero?.title || 'Sculpted Light & Ritual Beauty'}
@@ -167,11 +164,12 @@ export default function HomePage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              background: 'rgba(245, 239, 230, 0.05)',
-              border: '1px solid rgba(198, 164, 106, 0.4)',
-              padding: '2.5rem',
+              background: 'linear-gradient(160deg, rgba(245, 239, 230, 0.08) 0%, rgba(198, 164, 106, 0.05) 100%)',
+              border: '1px solid rgba(198, 164, 106, 0.36)',
+              borderTop: '2px solid #C6A46A',
+              padding: 'clamp(1.75rem, 3vw, 2.5rem)',
               display: 'grid',
-              gap: '1.5rem',
+              gap: '1.35rem',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(198,164,106,0.25)', paddingBottom: '1rem' }}>

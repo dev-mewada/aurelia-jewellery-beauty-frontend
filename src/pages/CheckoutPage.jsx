@@ -113,7 +113,7 @@ export default function CheckoutPage() {
         <p className="eyebrow">Insured Delivery</p>
         <h1 className="section-heading" style={{ marginBottom: '2rem' }}>Checkout</h1>
 
-        <form onSubmit={handleCheckout} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'clamp(1.5rem, 4vw, 2rem)', alignItems: 'start' }}>
+        <form onSubmit={handleCheckout} className="checkout-layout-grid">
           <div style={{ display: 'grid', gap: '1.5rem' }}>
             {/* Shipping Address */}
             <section style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '1.5rem' }}>
@@ -214,7 +214,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* Summary */}
-          <aside style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '1.75rem' }}>
+          <aside className="summary-sticky-desktop" style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '1.75rem', boxShadow: 'var(--shadow-subtle)' }}>
             <h2 className="font-display" style={{ fontSize: '1.6rem', margin: '0 0 1rem' }}>Order Summary</h2>
             <div style={{ display: 'grid', gap: 8, marginBottom: '1rem', fontSize: '0.88rem' }}>
               {items.map((it) => (

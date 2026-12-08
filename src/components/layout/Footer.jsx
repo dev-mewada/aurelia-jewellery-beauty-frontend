@@ -28,15 +28,7 @@ export default function Footer() {
   return (
     <footer style={{ background: '#202020', color: '#F5EFE6', marginTop: 'auto', borderTop: '1px solid #35302B' }}>
       <div className="container-luxury" style={{ paddingBlock: '4rem 2.5rem' }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: '2.5rem',
-            paddingBottom: '3rem',
-            borderBottom: '1px solid rgba(245, 239, 230, 0.12)',
-          }}
-        >
+        <div className="footer-grid-desktop">
           <div>
             <div className="font-display" style={{ fontSize: '1.65rem', letterSpacing: '0.2em', fontWeight: 600 }}>
               {BRAND_CONFIG.name}

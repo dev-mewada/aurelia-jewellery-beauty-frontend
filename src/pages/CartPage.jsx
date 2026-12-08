@@ -79,7 +79,7 @@ export default function CartPage() {
               ))}
             </div>
 
-            <div style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '1.75rem' }}>
+            <div className="summary-sticky-desktop" style={{ background: '#FFFFFF', border: '1px solid #E5DCCD', padding: '1.75rem', boxShadow: 'var(--shadow-subtle)' }}>
               <h2 className="font-display" style={{ fontSize: '1.65rem', margin: '0 0 1.25rem' }}>Order Summary</h2>
               <div style={{ display: 'grid', gap: '0.75rem', fontSize: '0.92rem', paddingBottom: '1rem', borderBottom: '1px solid #E5DCCD' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
