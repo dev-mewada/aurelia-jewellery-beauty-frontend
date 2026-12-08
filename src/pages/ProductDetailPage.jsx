@@ -148,14 +148,7 @@ export default function ProductDetailPage() {
           ]}
         />
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-            gap: 'clamp(1.75rem, 4vw, 3rem)',
-            alignItems: 'start',
-          }}
-        >
+        <div className="pdp-main-grid">
           <ProductGallery images={product.images} productName={product.name} />
 
           <div>
@@ -225,13 +218,13 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Quantity & Actions */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center', marginBottom: '1.75rem' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid #202020', background: '#FFFFFF' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'stretch', marginBottom: '1.75rem' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid #202020', background: '#FFFFFF', minHeight: 46 }}>
                 <button
                   type="button"
                   aria-label="Decrease quantity"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  style={{ background: 'none', border: 'none', padding: '0.75rem 0.9rem', cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', padding: '0 0.9rem', height: '100%', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
                 >
                   <Minus size={14} />
                 </button>
@@ -240,7 +233,7 @@ export default function ProductDetailPage() {
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => setQuantity((q) => Math.min(Math.max(1, availableStock), q + 1))}
-                  style={{ background: 'none', border: 'none', padding: '0.75rem 0.9rem', cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', padding: '0 0.9rem', height: '100%', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
                 >
                   <Plus size={14} />
                 </button>
@@ -251,6 +244,7 @@ export default function ProductDetailPage() {
                 className="btn-luxury"
                 disabled={availableStock < 1 || addingToBag}
                 onClick={() => handleAdd(false)}
+                style={{ minHeight: 46, flex: '1 1 165px' }}
               >
                 <ShoppingBag size={15} /> {availableStock < 1 ? 'Out of Stock' : addingToBag ? 'Adding...' : 'Add to Bag'}
               </button>
@@ -260,6 +254,7 @@ export default function ProductDetailPage() {
                 className="btn-luxury btn-luxury-gold"
                 disabled={availableStock < 1 || addingToBag}
                 onClick={() => handleAdd(true)}
+                style={{ minHeight: 46, flex: '0 1 130px' }}
               >
                 Buy Now
               </button>
@@ -275,7 +270,7 @@ export default function ProductDetailPage() {
                   }
                   dispatch(toggleWishlistItem({ productId: product.id, isWishlisted }));
                 }}
-                style={{ padding: '0.82rem' }}
+                style={{ minHeight: 46, width: 46, padding: 0 }}
               >
                 <Heart size={16} fill={isWishlisted ? '#9B2C2C' : 'none'} color={isWishlisted ? '#9B2C2C' : 'currentColor'} />
               </button>
@@ -313,7 +308,7 @@ export default function ProductDetailPage() {
 
         {/* Reviews Section */}
         <section style={{ marginTop: '4rem', paddingTop: '3rem', borderTop: '1px solid #E5DCCD' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
+          <div className="pdp-reviews-grid">
             <div>
               <p className="eyebrow">Client Impressions</p>
               <h2 className="section-heading" style={{ marginBottom: '1.25rem' }}>Reviews</h2>

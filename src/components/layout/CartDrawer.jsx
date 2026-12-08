@@ -191,8 +191,8 @@ export default function CartDrawer() {
               zIndex: 2,
               padding: '1.15rem 1.35rem calc(1.15rem + env(safe-area-inset-bottom, 0px))',
               borderTop: '1px solid #E5DCCD',
-              background: '#F5EFE6',
-              boxShadow: '0 -8px 24px rgba(32, 32, 32, 0.06)',
+              background: '#FAF7F2',
+              boxShadow: '0 -8px 24px rgba(32, 32, 32, 0.05)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: '0.9rem' }}>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -7,7 +7,7 @@ import { catalogApi } from '../services/catalogApi';
 import { setBeautyFinderOpen, setVisualSearchOpen } from '../redux/slices/uiSlice';
 import SeoHead from '../components/common/SeoHead';
 import { ScrollReveal, StaggerGrid, StaggerItem } from '../components/common/MotionPrimitives';
-import { ProductGridSkeleton, EmptyState } from '../components/common/StateViews';
+import { ProductGridSkeleton, EmptyState, ErrorState } from '../components/common/StateViews';
 import ProductCard from '../components/product/ProductCard';
 import SmartRecommendations from '../components/ai/SmartRecommendations';
 import { BRAND_CONFIG } from '../theme/brand';
@@ -28,32 +28,46 @@ export default function HomePage() {
   const dispatch = useDispatch();
   const reduced = useReducedMotion();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [bestSellers, setBestSellers] = useState([]);
   const [jewellery, setJewellery] = useState([]);
   const [accessories, setAccessories] = useState([]);
   const [beauty, setBeauty] = useState([]);
   const [banners, setBanners] = useState([]);
+  const activeRef = useRef(true);
 
-  useEffect(() => {
-    let active = true;
+  const loadHomeShowcase = useCallback((forceRefresh = false) => {
+    if (forceRefresh) {
+      catalogApi.invalidateCache();
+    }
+    setLoading(true);
+    setError('');
     catalogApi
       .getHomeShowcase()
       .then((home) => {
-        if (!active) return;
+        if (!activeRef.current) return;
         setJewellery(home.jewellery || []);
         setBestSellers(sortProductsByDepartmentPriority(home.bestSellers || []));
         setAccessories(home.accessories || []);
         setBeauty(home.beauty || []);
         setBanners(home.banners || []);
       })
-      .catch(() => {})
+      .catch((err) => {
+        if (!activeRef.current) return;
+        setError(err?.message || 'Unable to load curated collections right now.');
+      })
       .finally(() => {
-        if (active) setLoading(false);
+        if (activeRef.current) setLoading(false);
       });
-    return () => {
-      active = false;
-    };
   }, []);
+
+  useEffect(() => {
+    activeRef.current = true;
+    loadHomeShowcase(false);
+    return () => {
+      activeRef.current = false;
+    };
+  }, [loadHomeShowcase]);
 
   const activeHero = banners[0];
 
@@ -76,21 +90,17 @@ export default function HomePage() {
       >
         {!reduced && <div className="hero-gold-sheen" aria-hidden="true" />}
         <div
-          className="container-luxury"
+          className="container-luxury home-hero-grid"
           style={{
-            paddingBlock: 'clamp(4rem, 9vw, 7.5rem)',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-            gap: 'clamp(2rem, 5vw, 3rem)',
-            alignItems: 'center',
+            paddingBlock: 'clamp(2.5rem, 4.5vw, 4rem)',
             position: 'relative',
             zIndex: 1,
           }}
         >
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 24 }}
+            initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="eyebrow" style={{ color: '#C6A46A' }}>
               Digital Runway · Edition 2026
@@ -98,10 +108,11 @@ export default function HomePage() {
             <h1
               className="font-display"
               style={{
-                fontSize: 'clamp(2.8rem, 6vw, 4.9rem)',
+                fontSize: 'clamp(2.45rem, 4.8vw, 4.45rem)',
                 fontWeight: 500,
-                lineHeight: 1.02,
-                margin: '0.6rem 0 1.25rem',
+                lineHeight: 1.03,
+                letterSpacing: '-0.015em',
+                margin: '0.55rem 0 1.1rem',
               }}
             >
               {activeHero?.title || 'Sculpted Light & Ritual Beauty'}
@@ -153,11 +164,12 @@ export default function HomePage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              background: 'rgba(245, 239, 230, 0.05)',
-              border: '1px solid rgba(198, 164, 106, 0.4)',
-              padding: '2.5rem',
+              background: 'linear-gradient(160deg, rgba(245, 239, 230, 0.08) 0%, rgba(198, 164, 106, 0.05) 100%)',
+              border: '1px solid rgba(198, 164, 106, 0.36)',
+              borderTop: '2px solid #C6A46A',
+              padding: 'clamp(1.75rem, 3vw, 2.5rem)',
               display: 'grid',
-              gap: '1.5rem',
+              gap: '1.35rem',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(198,164,106,0.25)', paddingBottom: '1rem' }}>
@@ -197,8 +209,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Shop by Category */}
+      {/* Primary Product Section: Discover Jewellery (immediately below Hero) */}
       <section style={{ paddingBlock: 'var(--section-py)' }}>
+        <div className="container-luxury">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.75rem', flexWrap: 'wrap', gap: 12 }}>
+            <div>
+              <p className="eyebrow">Signature Fine &amp; Demi-Fine</p>
+              <h2 className="section-heading">Discover Jewellery</h2>
+            </div>
+            <Link to="/jewellery" className="btn-luxury btn-luxury-outline" style={{ padding: '0.6rem 1.2rem' }}>
+              View All Jewellery
+            </Link>
+          </div>
+
+          {loading ? (
+            <ProductGridSkeleton count={4} />
+          ) : error ? (
+            <ErrorState
+              title="Unable to load homepage products"
+              message={error}
+              onRetry={() => loadHomeShowcase(true)}
+            />
+          ) : jewellery.length > 0 ? (
+            <StaggerGrid className="product-grid-responsive">
+              {jewellery.slice(0, 8).map((p) => (
+                <StaggerItem key={p.id}>
+                  <ProductCard product={p} />
+                </StaggerItem>
+              ))}
+            </StaggerGrid>
+          ) : (
+            <EmptyState
+              eyebrow="Live Catalogue"
+              title="Ready for Your First Atelier Pieces"
+              description="No jewellery pieces are currently published in the catalogue."
+              actionLabel="Browse All Collections"
+              actionTo="/shop"
+            />
+          )}
+        </div>
+      </section>
+
+      {/* Shop by Category */}
+      <section style={{ paddingBottom: 'var(--section-py)' }}>
         <div className="container-luxury">
           <ScrollReveal>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: '2rem' }}>
@@ -241,43 +294,6 @@ export default function HomePage() {
               </StaggerItem>
             ))}
           </StaggerGrid>
-        </div>
-      </section>
-
-      {/* Primary Product Section: Discover Jewellery */}
-      <section style={{ paddingBottom: 'var(--section-py)' }}>
-        <div className="container-luxury">
-          <ScrollReveal>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.75rem', flexWrap: 'wrap', gap: 12 }}>
-              <div>
-                <p className="eyebrow">Signature Fine &amp; Demi-Fine</p>
-                <h2 className="section-heading">Discover Jewellery</h2>
-              </div>
-              <Link to="/jewellery" className="btn-luxury btn-luxury-outline" style={{ padding: '0.6rem 1.2rem' }}>
-                Explore Jewellery
-              </Link>
-            </div>
-          </ScrollReveal>
-
-          {loading ? (
-            <ProductGridSkeleton count={4} />
-          ) : jewellery.length > 0 ? (
-            <StaggerGrid className="product-grid-responsive">
-              {jewellery.map((p) => (
-                <StaggerItem key={p.id}>
-                  <ProductCard product={p} />
-                </StaggerItem>
-              ))}
-            </StaggerGrid>
-          ) : (
-            <EmptyState
-              eyebrow="Live Catalogue"
-              title="Ready for Your First Atelier Pieces"
-              description="No products have been published yet. Sign in as an administrator to publish authentic jewellery, accessories, or beauty products directly to the database."
-              actionLabel="Browse Categories"
-              actionTo="/shop"
-            />
-          )}
         </div>
       </section>
 

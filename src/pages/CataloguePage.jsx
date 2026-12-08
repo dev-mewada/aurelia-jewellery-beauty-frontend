@@ -164,7 +164,7 @@ export default function CataloguePage({
           </div>
         </div>
 
-        <div className="catalogue-layout" style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '2rem', alignItems: 'start' }}>
+        <div className="catalogue-layout">
           <div className="desktop-filter-sidebar">
             <FilterSidebar
               filters={filters}
@@ -228,14 +228,6 @@ export default function CataloguePage({
           />
         </div>
       </Drawer>
-
-      <style>{`
-        @media (max-width: 959px) {
-          .catalogue-layout { grid-template-columns: 1fr !important; }
-          .desktop-filter-sidebar { display: none !important; }
-          .mobile-filter-btn { display: inline-flex !important; }
-        }
-      `}</style>
     </>
   );
 }

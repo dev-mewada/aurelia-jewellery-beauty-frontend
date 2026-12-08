@@ -47,26 +47,40 @@ export default function Navbar() {
   };
 
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 1000, background: '#FFFFFF', borderBottom: '1px solid #E5DCCD' }}>
+    <header
+      style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 1000,
+        background: 'rgba(255, 255, 255, 0.96)',
+        backdropFilter: 'blur(10px)',
+        borderBottom: '1px solid #E5DCCD',
+      }}
+    >
       <AnnouncementBar />
       <div
         className="container-luxury"
         onMouseLeave={() => setMegaDept(null)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setMegaDept(null);
+        }}
         style={{ position: 'relative' }}
       >
         <div
+          className="navbar-inner"
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '1rem',
+            gap: 'clamp(0.6rem, 1.5vw, 1.25rem)',
             minHeight: 74,
           }}
         >
           {/* Left: Mobile trigger + Brand */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, flexShrink: 0 }}>
             <IconButton
               aria-label="Open menu"
+              className="mobile-nav-trigger"
               onClick={() => dispatch(setMobileMenuOpen(true))}
               sx={{ display: { xs: 'inline-flex', lg: 'none' }, color: '#202020', p: { xs: '6px', sm: '8px' } }}
             >
@@ -91,7 +105,7 @@ export default function Navbar() {
           <nav
             aria-label="Primary Navigation"
             className="desktop-nav-links"
-            style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 'clamp(0.8rem, 1.35vw, 1.5rem)' }}
           >
             <NavLink to="/" end style={navLinkStyle}>Home</NavLink>
             <NavLink to="/jewellery" style={navLinkStyle} onMouseEnter={() => setMegaDept('jewellery')}>
@@ -212,11 +226,19 @@ export default function Navbar() {
       </div>
 
       <style>{`
-        @media (max-width: 1199px) {
+        @media (max-width: 1023px) {
           .desktop-nav-links { display: none !important; }
         }
+        @media (min-width: 1024px) {
+          .mobile-nav-trigger { display: none !important; }
+          .desktop-nav-links a { font-size: 0.78rem !important; letter-spacing: 0.1em !important; }
+        }
         @media (min-width: 900px) {
-          .desktop-search-box { display: block !important; width: 270px; }
+          .desktop-search-box { display: block !important; width: clamp(190px, 18vw, 270px); }
+        }
+        @media (min-width: 1280px) {
+          .desktop-nav-links a { font-size: 0.82rem !important; letter-spacing: 0.12em !important; }
+          .desktop-search-box { width: 270px; }
         }
       `}</style>
     </header>

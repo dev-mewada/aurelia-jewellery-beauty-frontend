@@ -33,6 +33,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
           <button
             key={p}
             type="button"
+            aria-current={p === page ? 'page' : undefined}
             className={`btn-luxury ${p === page ? '' : 'btn-luxury-outline'}`}
             onClick={() => onPageChange(p)}
             style={{ padding: '0.5rem 0.95rem', minWidth: 42 }}
